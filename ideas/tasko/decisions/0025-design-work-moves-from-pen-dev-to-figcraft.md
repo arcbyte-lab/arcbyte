@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-11-30
 updated: 2026-11-30
-inputs: ["../assets/tasko-figcraft.figcraft", "../assets/pencil-new.pen", "../hipster/hifi-mockup-tickets-for-pen-dev.md", "../hipster/lofi-mockup-tickets-for-pen-dev.md"]
+inputs: ["../assets/tasko-figcraft.figcraft", "../../../archive/tasko/assets/pencil-new.pen", "../hipster/hifi-mockup-tickets-for-pen-dev.md", "../hipster/lofi-mockup-tickets-for-pen-dev.md"]
 tags: [artifact, decision]
 ---
 
@@ -18,9 +18,12 @@ longer used.
 
 - **`assets/tasko-figcraft.figcraft` is the design file.** New frames and
   edits go there.
-- **`assets/pencil-new.pen` is frozen.** Nobody edits it. It stays in the
+- **`pencil-new.pen` is frozen.** Nobody edits it. It stays in the
   repo as the record of the lofi and hifi rows drawn before the move
-  (rule 5: never delete).
+  (rule 5: never delete). On 2026-11-30 the owner said "i dont need it
+  anymore", so it moved to
+  [`archive/tasko/assets/pencil-new.pen`](../../../archive/tasko/assets/pencil-new.pen).
+  Notes that name `pencil-new.pen` mean that archived file.
 - **The specs still hold.** The H0 tokens, H1 components and every
   ticket in [hifi-mockup-tickets-for-pen-dev.md](../hipster/hifi-mockup-tickets-for-pen-dev.md)
   and [lofi-mockup-tickets-for-pen-dev.md](../hipster/lofi-mockup-tickets-for-pen-dev.md)

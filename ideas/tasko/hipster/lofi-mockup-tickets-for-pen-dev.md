@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-07
 updated: 2026-11-05
-inputs: ["../assets/blueprint.md", "../assets/pencil-new.pen", "../assets/home-wireframe-snapshot.png", "../assets/tasko-app-wireframe-snapshoot.png", "../decisions/0002-tabs-are-workspaces-then-projects.md", "../decisions/0003-calendar-is-a-due-date-heatmap-that-filters.md", "../decisions/0004-checkbox-goes-to-review-only-when-needed.md"]
+inputs: ["../assets/blueprint.md", "../../../archive/tasko/assets/pencil-new.pen", "../assets/home-wireframe-snapshot.png", "../assets/tasko-app-wireframe-snapshoot.png", "../decisions/0002-tabs-are-workspaces-then-projects.md", "../decisions/0003-calendar-is-a-due-date-heatmap-that-filters.md", "../decisions/0004-checkbox-goes-to-review-only-when-needed.md"]
 tags: [artifact]
 ---
 

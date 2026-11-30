@@ -8,7 +8,7 @@ source: claude-sonnet-5.5 (claude-code)
 evidence: weak
 created: 2026-11-10
 updated: 2026-11-10
-inputs: ["./calendar-revamp-iphone-style.md", "./hifi-mockup-tickets-for-pen-dev.md", "../decisions/0016-calendar-follows-the-iphone-calendar.md", "../decisions/0020-my-tasks-moves-to-my-workspace-pulled-down-from-home.md", "../decisions/0021-calendar-days-are-rings-not-dots.md", "../assets/pencil-new.pen"]
+inputs: ["./calendar-revamp-iphone-style.md", "./hifi-mockup-tickets-for-pen-dev.md", "../decisions/0016-calendar-follows-the-iphone-calendar.md", "../decisions/0020-my-tasks-moves-to-my-workspace-pulled-down-from-home.md", "../decisions/0021-calendar-days-are-rings-not-dots.md", "../../../archive/tasko/assets/pencil-new.pen"]
 tags: [artifact]
 ---
 

@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-10-29
 updated: 2026-10-29
-inputs: ["../decisions/0003-calendar-is-a-due-date-heatmap-that-filters.md", "./home-screen-wireframe.md", "./hifi-mockup-tickets-for-pen-dev.md", "../assets/pencil-new.pen"]
+inputs: ["../decisions/0003-calendar-is-a-due-date-heatmap-that-filters.md", "./home-screen-wireframe.md", "./hifi-mockup-tickets-for-pen-dev.md", "../../../archive/tasko/assets/pencil-new.pen"]
 tags: [artifact]
 ---
 
