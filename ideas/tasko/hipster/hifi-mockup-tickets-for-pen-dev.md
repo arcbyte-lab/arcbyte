@@ -7,8 +7,8 @@ status: draft
 source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-07
-updated: 2026-11-09
-inputs: ["../decisions/0007-server-rules-settled-in-the-api-review.md", "../decisions/0014-activity-logs-for-task-project-division-and-user.md", "../hacker/activity-log-build-tickets.md", "../decisions/0012-division-leads-run-repeats-from-a-repeating-view.md", "../hacker/repeating-view-build-tickets.md", "../decisions/0010-adding-a-project-member-needs-no-invitation.md", "../hacker/project-and-member-build-tickets.md", "../assets/modern-minimal.css", "./lofi-mockup-tickets-for-pen-dev.md", "../assets/pencil-new.pen", "../assets/lofi-snapshoots/"]
+updated: 2026-11-30
+inputs: ["../decisions/0007-server-rules-settled-in-the-api-review.md", "../decisions/0014-activity-logs-for-task-project-division-and-user.md", "../hacker/activity-log-build-tickets.md", "../decisions/0012-division-leads-run-repeats-from-a-repeating-view.md", "../hacker/repeating-view-build-tickets.md", "../decisions/0010-adding-a-project-member-needs-no-invitation.md", "../hacker/project-and-member-build-tickets.md", "../assets/modern-minimal.css", "./lofi-mockup-tickets-for-pen-dev.md", "../../../archive/tasko/assets/pencil-new.pen", "../assets/lofi-snapshoots/"]
 tags: [artifact]
 ---
 
@@ -629,6 +629,8 @@ home. The canvas cannot show motion.
 | `hifi / media / default` | project and division folder tabs, one row per folder | new |
 | `hifi / media / project` | back header, one row per task folder | `hifi / media / default` |
 | `hifi / media / files` | All / Images / Documents chips, two-column file grid | `hifi / media / project` |
+| `media ! files ! image-viewer` | full-screen image, back, "1 / 2" counter, download, name and meta under a grabber, page dots ([0026](../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md)) | `media ! files` |
+| `media ! files ! image-viewer ! info-sheet` | swiped up: image moves up; sheet with name, size and type, a Task row with "Open task", and Details (uploaded by, time, dimensions) | `media ! files ! image-viewer` |
 | `hifi / discussion / default` | the chat list, opened from the Discussion rail; unread row is #F9FAFB with a bold title and a 6px #EF4444 dot | `hifi / media / default` |
 | `hifi / discussion / conversation` | one chat: bubbles, date pills, message field; rails hidden | `hifi / discussion / default` |
 | `hifi / discussion / conversation-images` | one message with five images, three per row | `hifi / discussion / conversation` |
@@ -636,12 +638,41 @@ home. The canvas cannot show motion.
 The Media and Discussion frames are in a row at y=5656; the detail frames end the
 row at y=1136. Also added to `hifi / detail / extension`: its button is active.
 
+**Redrawn in FigCraft, 2026-11-30** (`tasko-figcraft.figcraft`, page Frames v.2,
+row at y −4464, in the dark v2 look; [0025](../decisions/0025-design-work-moves-from-pen-dev-to-figcraft.md)).
+These replace the light Media and Discussion frames above as the current drawing:
+
+| Frame | Shows |
+| --- | --- |
+| `media ! default` | Projects / Divisions chips, one row per project folder: amber folder tile, name, division · file count, date |
+| `media ! project` | "‹ MEDIA" back pill, project name, one row per task folder: task name, code · file count, date |
+| `media ! files` | "‹ <project>" back pill, task name, All / Images / Documents chips, two-column grid: image thumbnails, documents as a file icon on #262626 |
+| `discussion ! default` | one row per chat: last sender's avatar, task name, last message, code · time. Unread row is a #1C1C1C card, bold white title, 6px #EF4444 dot |
+| `discussion ! conversation` | "‹ DISCUSSION" back pill, task name, code and project pill; the thread sits at the bottom: "Start of conversation", date pills, activity lines, comments; composer with attach and send. No nav bar |
+| `discussion ! conversation-images` | one message with five images, three per row; tapping one opens the image viewer |
+
+- **Messages use the comment rows of the task-detail discussion sheet**
+  (avatar, name, time, text), not bubbles: a discussion is the task's
+  comment thread, so it reads the same in both places.
+- **Tapping the task name in the conversation header opens the task detail.**
+  No separate button is drawn.
+- **No unread badge on the nav bar yet.** The v2 `nav-bar` component has
+  none; the count only shows in the Discussion list.
+- The bottom nav marks the open tab by tinting its icon #FE5900 (Media is the
+  scan icon, Discussion the message icon). Task names and codes follow v1;
+  message texts are sample data.
+
 - **In edit mode, status, repeat and proof stay plain.** Status moves through the
   action bar, repeats belong to division leads (0012), proof goes through its own flow.
 - **Assignees cannot edit the due date.** They use the extension request. Creators
   and reviewers edit it directly. [0007](../decisions/0007-server-rules-settled-in-the-api-review.md)
   lets all three edit a task, so it needs this exception if the rule is kept.
-- **Tapping an image opens the phone's browser,** as the web does. No viewer is drawn.
+- **Tapping an image opens an in-app viewer** (`media ! files ! image-viewer`,
+  drawn in FigCraft 2026-11-30): full screen, back, "n / m" counter, download,
+  swipe between the images of the current chip. Swiping up shows the
+  file's info sheet with "Open task" (`… ! info-sheet`). Discussion images
+  open the same viewer. Documents still open outside the app. [0026](../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md)
+  replaces the earlier "opens the phone's browser, no viewer is drawn".
 - Open: what does archive do? (`hacker/build-choices-to-confirm.md` asks too; the
   sheet's wording is a placeholder.) The proof list needs every proof from the API,
   which returns only the latest today. `hifi / My Workspace / default` has only the Actions rail, in a dark look (2026-11-10, 0020).

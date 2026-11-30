@@ -8,7 +8,7 @@ source: claude-sonnet-5.5 (claude-code)
 evidence: none
 created: 2026-11-10
 updated: 2026-11-10
-inputs: ["./0004-checkbox-goes-to-review-only-when-needed.md", "./0008-start-working-moves-a-task-to-in-progress.md", "../hipster/hifi-mockup-tickets-for-pen-dev.md", "../assets/pencil-new.pen"]
+inputs: ["./0004-checkbox-goes-to-review-only-when-needed.md", "./0008-start-working-moves-a-task-to-in-progress.md", "../hipster/hifi-mockup-tickets-for-pen-dev.md", "../../../archive/tasko/assets/pencil-new.pen"]
 tags: [artifact, decision]
 ---
 

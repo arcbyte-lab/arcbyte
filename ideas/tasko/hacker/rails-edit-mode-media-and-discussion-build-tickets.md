@@ -7,8 +7,8 @@ status: draft
 source: claude-sonnet-5.5 (claude-code)
 evidence: weak
 created: 2026-11-10
-updated: 2026-11-10
-inputs: ["../hipster/hifi-mockup-tickets-for-pen-dev.md", "../decisions/0018-detail-edit-saves-explicitly-and-the-strip-counts-all-my-tasks.md", "./detail-tabs-and-workload-strip-build-tickets.md", "./flutter-app-as-built.md", "./tasko-api-as-built.md"]
+updated: 2026-11-30
+inputs: ["../hipster/hifi-mockup-tickets-for-pen-dev.md", "../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md", "../decisions/0018-detail-edit-saves-explicitly-and-the-strip-counts-all-my-tasks.md", "./detail-tabs-and-workload-strip-build-tickets.md", "./flutter-app-as-built.md", "./tasko-api-as-built.md"]
 tags: [artifact]
 ---
 
@@ -40,7 +40,7 @@ Drawings: H13 in `pencil-new.pen`. These tickets build on
 | Due date | The API rejects a due-date change from a user who is only the assignee (0018 item 2) |
 | Extension pending | Grey "Oct 10 pending" pill by the due date; extension button disabled |
 | Archive | Creator only. Confirm sheet "Archive this task?". Archived tasks drop out of every tab |
-| Images | Tapping one opens the phone's browser. No viewer |
+| Images | Tapping one opens the in-app image viewer; documents open outside the app ([0026](../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md)) |
 
 ### API (Tasko-API)
 **A3 — Archive a task** ([#48](https://github.com/arcbyte-lab/Tasko-API/issues/48)). 0018 item 4 leaves the meaning to the backend.
@@ -98,13 +98,23 @@ of title and note with Save and Cancel.
 - `media/` feature: `MediaCubit` and three screens: `default` (project and
   division folder tabs), `project` (back header, one row per task folder)
   and `files` (All / Images / Documents chips, two-column grid).
-- Tapping an image or document opens it with `url_launcher`.
-- Tests: tabs, chips filter, empty folder.
+- Tapping an image opens an image viewer screen
+  ([0026](../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md)):
+  a page view over the images of the current chip, pinch to zoom, an
+  "n / m" counter, and download to the phone (needs the save permission).
+  Swiping up (when not zoomed) opens an info sheet: name, size, type, the
+  task with "Open task", uploader, upload time, dimensions. Back from the
+  task detail returns to the viewer. Build the viewer so B26 can reuse it.
+  Tapping a document opens it with `url_launcher`.
+- Tests: tabs, chips filter, empty folder, the viewer opens on the tapped
+  image and skips documents, the sheet opens the right task.
 
 **B26 — Discussion** ([#53](https://github.com/arcbyte-lab/Tasko-Flutter/issues/53)). Needs A6.
 - `discussion/` feature: the list (unread row #F9FAFB, bold title, 6px red
   dot), the conversation (bubbles, date pills, message field, rails
-  hidden), and a message with several images in rows of three.
+  hidden), and a message with several images in rows of three. Tapping
+  one opens B25's image viewer over that message's images
+  ([0026](../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md)).
 - Opening a chat calls `read`, then refreshes the rails badge. The badge
   counts unread chats.
 - Tests: unread clears on open; sending appends; image rows.
