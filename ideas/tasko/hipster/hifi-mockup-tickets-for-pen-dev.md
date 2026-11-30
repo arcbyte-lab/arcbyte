@@ -7,7 +7,7 @@ status: draft
 source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-07
-updated: 2026-11-09
+updated: 2026-11-30
 inputs: ["../decisions/0007-server-rules-settled-in-the-api-review.md", "../decisions/0014-activity-logs-for-task-project-division-and-user.md", "../hacker/activity-log-build-tickets.md", "../decisions/0012-division-leads-run-repeats-from-a-repeating-view.md", "../hacker/repeating-view-build-tickets.md", "../decisions/0010-adding-a-project-member-needs-no-invitation.md", "../hacker/project-and-member-build-tickets.md", "../assets/modern-minimal.css", "./lofi-mockup-tickets-for-pen-dev.md", "../assets/pencil-new.pen", "../assets/lofi-snapshoots/"]
 tags: [artifact]
 ---
@@ -629,6 +629,8 @@ home. The canvas cannot show motion.
 | `hifi / media / default` | project and division folder tabs, one row per folder | new |
 | `hifi / media / project` | back header, one row per task folder | `hifi / media / default` |
 | `hifi / media / files` | All / Images / Documents chips, two-column file grid | `hifi / media / project` |
+| `media ! files ! image-viewer` | full-screen image, back, "1 / 2" counter, download, name and meta under a grabber, page dots ([0026](../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md)) | `media ! files` |
+| `media ! files ! image-viewer ! info-sheet` | swiped up: image moves up; sheet with name, size and type, a Task row with "Open task", and Details (uploaded by, time, dimensions) | `media ! files ! image-viewer` |
 | `hifi / discussion / default` | the chat list, opened from the Discussion rail; unread row is #F9FAFB with a bold title and a 6px #EF4444 dot | `hifi / media / default` |
 | `hifi / discussion / conversation` | one chat: bubbles, date pills, message field; rails hidden | `hifi / discussion / default` |
 | `hifi / discussion / conversation-images` | one message with five images, three per row | `hifi / discussion / conversation` |
@@ -641,7 +643,12 @@ row at y=1136. Also added to `hifi / detail / extension`: its button is active.
 - **Assignees cannot edit the due date.** They use the extension request. Creators
   and reviewers edit it directly. [0007](../decisions/0007-server-rules-settled-in-the-api-review.md)
   lets all three edit a task, so it needs this exception if the rule is kept.
-- **Tapping an image opens the phone's browser,** as the web does. No viewer is drawn.
+- **Tapping an image opens an in-app viewer** (`media ! files ! image-viewer`,
+  drawn in FigCraft 2026-11-30): full screen, back, "n / m" counter, download,
+  swipe between the images of the current chip. Swiping up shows the
+  file's info sheet with "Open task" (`… ! info-sheet`). Discussion images
+  open the same viewer. Documents still open outside the app. [0026](../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md)
+  replaces the earlier "opens the phone's browser, no viewer is drawn".
 - Open: what does archive do? (`hacker/build-choices-to-confirm.md` asks too; the
   sheet's wording is a placeholder.) The proof list needs every proof from the API,
   which returns only the latest today. `hifi / My Workspace / default` has only the Actions rail, in a dark look (2026-11-10, 0020).
