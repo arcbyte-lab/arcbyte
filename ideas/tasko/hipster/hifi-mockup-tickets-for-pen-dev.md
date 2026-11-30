@@ -638,6 +638,30 @@ home. The canvas cannot show motion.
 The Media and Discussion frames are in a row at y=5656; the detail frames end the
 row at y=1136. Also added to `hifi / detail / extension`: its button is active.
 
+**Redrawn in FigCraft, 2026-11-30** (`tasko-figcraft.figcraft`, page Frames v.2,
+row at y −4464, in the dark v2 look; [0025](../decisions/0025-design-work-moves-from-pen-dev-to-figcraft.md)).
+These replace the light Media and Discussion frames above as the current drawing:
+
+| Frame | Shows |
+| --- | --- |
+| `media ! default` | Projects / Divisions chips, one row per project folder: amber folder tile, name, division · file count, date |
+| `media ! project` | "‹ MEDIA" back pill, project name, one row per task folder: task name, code · file count, date |
+| `media ! files` | "‹ <project>" back pill, task name, All / Images / Documents chips, two-column grid: image thumbnails, documents as a file icon on #262626 |
+| `discussion ! default` | one row per chat: last sender's avatar, task name, last message, code · time. Unread row is a #1C1C1C card, bold white title, 6px #EF4444 dot |
+| `discussion ! conversation` | "‹ DISCUSSION" back pill, task name, code and project pill; the thread sits at the bottom: "Start of conversation", date pills, activity lines, comments; composer with attach and send. No nav bar |
+| `discussion ! conversation-images` | one message with five images, three per row; tapping one opens the image viewer |
+
+- **Messages use the comment rows of the task-detail discussion sheet**
+  (avatar, name, time, text), not bubbles: a discussion is the task's
+  comment thread, so it reads the same in both places.
+- **Tapping the task name in the conversation header opens the task detail.**
+  No separate button is drawn.
+- **No unread badge on the nav bar yet.** The v2 `nav-bar` component has
+  none; the count only shows in the Discussion list.
+- The bottom nav marks the open tab by tinting its icon #FE5900 (Media is the
+  scan icon, Discussion the message icon). Task names and codes follow v1;
+  message texts are sample data.
+
 - **In edit mode, status, repeat and proof stay plain.** Status moves through the
   action bar, repeats belong to division leads (0012), proof goes through its own flow.
 - **Assignees cannot edit the due date.** They use the extension request. Creators
