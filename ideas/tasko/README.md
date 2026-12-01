@@ -67,7 +67,7 @@ is a link. The calls still open are listed in
 
 **Hacker**
 - [Build ticket conventions](./hacker/build-ticket-conventions.md) — three kinds of build ticket: domain-model, handler (build and listener) and assembler
-- [v2 frames build phases](./hacker/v2-frames-build-phases.md) — seven phases to build Frames v.2 of tasko-figcraft, A19–A28 and B30–B65 in SA/HB/HL/AS form
+- [v2 frames build phases](./hacker/v2-frames-build-phases.md) — seven phases to build Frames v.2 of tasko-figcraft, A19–A29 and B30–B65 in SA/HB/HL/AS form
 - [Santian's concepts mapped onto Tasko's schema](./hacker/santian-concepts-mapped-to-tasko-schema.md) — what fits, what has no column (List, star, reminder)
 - [Santian's rules that change in a team app](./hacker/santian-rules-that-change-in-a-team-app.md) — completion, repeat, undo, notifications, permissions
 - [v1 home build tickets](./hacker/v1-home-build-tickets.md) — B0–B6: home screen and checkbox, Flutter + Cubit on a fake API
@@ -112,3 +112,4 @@ is a link. The calls still open are listed in
 - [0027 — v2 is every frame on the Frames v.2 page; the frames win over older notes](./decisions/0027-v2-is-every-frame-on-frames-v2.md) — 2026-12-01 (draft, owner chose scope, both themes and "frames win" in chat)
 - [0028 — Sub-tasks follow the full task flow in the normal task detail; the parent waits for all of them](./decisions/0028-sub-tasks-follow-the-full-task-flow.md) — 2026-12-01 (draft, owner chose each rule in chat)
 - [0029 — Cloning a project copies its live tasks fresh with no dates; only the owner cancels, which freezes it and takes it off home](./decisions/0029-clone-and-cancel-a-project.md) — 2026-12-01 (draft, owner chose each rule in chat; reopen stays in the web app)
+- [0030 — v2 keeps archive, not delete, in task detail; a proof can be an image, a file or a link](./decisions/0030-v2-keeps-archive-and-proofs-can-be-files.md) — 2026-12-01 (draft, owner chose both in chat; amends 0007, frame fixed in FigCraft)

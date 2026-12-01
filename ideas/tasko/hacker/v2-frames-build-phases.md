@@ -92,12 +92,13 @@ Demo: open a task; follow the status stepper; add, tick and assign sub-tasks.
 | Ticket | Brief |
 |---|---|
 | A19-SA | Sub-task rules per [0028](../decisions/0028-sub-tasks-follow-the-full-task-flow.md). The parent's editors add, edit and delete; the sub-task's assignee and the parent's editors may tick. The server refuses to move the parent to review or done while a sub-task is open. Adds edit and delete for sub-tasks; tick uses the existing status route |
+| A29-SA | Proofs as image, file or link per [0030](../decisions/0030-v2-keeps-archive-and-proofs-can-be-files.md): proof rule None/Image/File/Link on a task; upload to R2 by signed URL; detail lists every submission with its review state and decline note |
 | B44-HB | Detail build v2: status stepper, sub-task list with an "n of m" count, the gated action button; each row's checkbox is on only when the sub-task needs no proof and no review |
 | B45-HL | Add sub-task (title + assignee) |
 | B46-HL | Tick or untick a sub-task (only when it needs no proof and no review) |
 | B47-HL | Sub-task actions: rename, reassign, delete (swipe left) |
 | B65-HL | Tap a sub-task row: open its task detail, without a sub-tasks section |
-| B48-AS | Task detail v2 + more menu, edit sheets, submission history, extension and delete confirm |
+| B48-AS | Task detail v2 + more menu, edit sheets, submission history, extension and archive confirm (0030) |
 
 Start working, submit proof, review, extension and archive keep their
 existing listeners.
@@ -108,7 +109,7 @@ three ways and cancel it.
 
 | Ticket | Brief |
 |---|---|
-| A20-SA | `PATCH /projects/:id`: name, description, due date. Only the owner and the person in charge may edit (owner, 2026-12-01; the same people who manage members, 0010). Refused on a cancelled project (0029) |
+| A20-SA | `PATCH /projects/:id`: name, description, due date. Only the owner and the person in charge may edit (owner, 2026-12-01; the same people who manage members, 0010). Refused on a cancelled project (0029). Viewers read and comment only (0023, amended) |
 | A21-SA | `GET /projects/:id/summary`: status, progress (done of total), counts by status, due date and days left, person in charge, members |
 | A22-SA | `POST /projects/:id/clone {mode, name, description, dueDate?}` per [0029](../decisions/0029-clone-and-cancel-a-project.md): division leads; tasks that are not archived plus their sub-tasks, reset to waiting, no due dates; the cloner is owner |
 | A23-SA | `POST /projects/:id/cancel` per 0029: owner only; status `cancelled`; a read-only guard on every task and project write; cancelled projects left out of tabs, calendar and counts, kept in Media and Discussion |
