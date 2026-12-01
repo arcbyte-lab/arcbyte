@@ -135,6 +135,7 @@ resume one; open an occurrence.
 | B57-HL | Edit recurring (rule, priority, assignee, proof sheets) |
 | B58-HL | Pause / resume |
 | B59-HL | Delete recurring (with confirm) |
+| B66-HL | Stop recurring from the "…" menu ([0031](../decisions/0031-email-can-change-no-gantt-recurring-stop-in-menu.md)) |
 | B60-AS | Recurring screens: list, detail, edit, and the occurrence detail (+ upcoming) |
 
 ### Phase 7: Account
