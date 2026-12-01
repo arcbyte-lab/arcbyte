@@ -3,11 +3,11 @@ title: A recurring task is a schedule that creates each task on its date, whethe
 idea: tasko
 lens: intelligence
 kind: decision
-status: draft
+status: adopted
 source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 inputs: ["./0009-workspace-tasks-repeat-on-completion.md", "./0012-division-leads-run-repeats-from-a-repeating-view.md", "./0013-ended-repeats-stay-until-deleted.md", "../hacker/santian-rules-that-change-in-a-team-app.md", "../hacker/tasko-api-as-built.md", "../assets/sqlite-schema.sql"]
 tags: [artifact, decision]
 ---
@@ -107,11 +107,24 @@ done.
 - Someone wants the next task only after the last one is finished again.
 - The 15-minute job is visibly late for "due at 09:00" tasks.
 
-## Open questions
-- Should "pause" exist? The schema has `Paused`; this decision does not
-  use it.
-- Monthly on the 31st: clamp to the month's last day, or skip the month?
-  This decision clamps, without drift (the rule keeps day 31).
+## Amended 2026-12-01
+The owner adopted this decision in chat on 2026-12-01 and settled its open
+questions. Frames v.2 draws a pause, so 0027 puts it in scope.
+
+- **Pause.** A lead can pause a running schedule and resume it.
+  - While it is paused (`status = Paused`), the job creates nothing. The
+    occurrence already created stays.
+  - Resuming sets `next_run_at` to the first step after now. Steps missed
+    while paused are skipped, not caught up.
+  - The list shows "paused since <date>", so the schedule stores
+    `paused_at`.
+- **No day after the 28th.** A monthly or yearly schedule can only use days
+  1–28. The create and edit sheets offer nothing past 28, and the server
+  refuses it. Every month has those days, so nothing ever needs clamping.
+- **Who sees recurring.** Every member sees the Recurring tab in the nav
+  bar, with its list and detail read-only. Only division leads create,
+  edit, pause, resume or delete schedules (0012 kept for management;
+  widened for viewing).
 
 ---
 Part of [Tasko](../README.md)
