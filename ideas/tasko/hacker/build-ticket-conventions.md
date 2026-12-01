@@ -81,13 +81,6 @@ time: which states exist and what each tap does. It forces out the states a
 frame skips (empty, loading, error, no permission). Its logic is testable
 without pixels.
 
-**UI-only state lives here.** State that never reaches the data (a menu
-open, a tab selected, a sheet expanded) belongs to handler tickets, not
-domain-model tickets. The build ticket lists it under **States** and the
-assembler wires its control. It gets no listener ticket of its own unless it
-has real logic: it is remembered, it depends on other state, it is a gesture,
-or it guards something ("can't switch tab while editing").
-
 **When.** After the domain-model ticket it calls. Before or alongside the
 assembler ticket that wires it in. The trigger is a frame that shows a state
 or an action with no handler yet.
@@ -130,6 +123,11 @@ the hifi frame and become a screen you can demo. Layout, spacing and theme are
 checked here against the frame, apart from logic. It is also the one place
 that owns route, entry points and back behaviour.
 
+**UI-only state lives here.** State that never reaches the data (a menu
+open, a tab selected, a sheet expanded) belongs to the assembler ticket, not
+to handler or domain-model tickets. The ticket lists each one under
+**UI state** with what flips it.
+
 **When.** Once the hifi frame is settled. It lands last in its chain but can
 be written in parallel, since it only points at other tickets by ID. One per
 screen, or per large reusable section (a sheet, a panel).
@@ -146,6 +144,7 @@ Components  TaskRow, StatusGroupHeader, EmptyState (existing); new: none
 Build       Bxx-HB Task list: build
 Listeners   Bxx-HL mark done · Byy-HL open task · Bzz-HL add task
 Data        tasks provider (project-scoped)
+UI state    filter sheet open/closed (tap filter chip, tap outside)
 Done when   matches the frame in every build state;
             every listed listener fires from its control;
             back returns to the project
@@ -154,7 +153,7 @@ Done when   matches the frame in every build state;
 The examples are illustrations, not real tickets.
 
 ## Open questions
-- `SA` and `DM` are placeholder letters picked by Claude; the owner may rename them.
+- None yet. The owner kept `SA` and `DM` on 2026-12-01.
 
 ---
 Part of [Tasko](../README.md)
