@@ -67,6 +67,7 @@ is a link. The calls still open are listed in
 
 **Hacker**
 - [Build ticket conventions](./hacker/build-ticket-conventions.md) — three kinds of build ticket: domain-model, handler (build and listener) and assembler
+- [v2 frames build phases](./hacker/v2-frames-build-phases.md) — seven phases to build Frames v.2 of tasko-figcraft, A19–A29 and B30–B66 in SA/HB/HL/AS form
 - [Santian's concepts mapped onto Tasko's schema](./hacker/santian-concepts-mapped-to-tasko-schema.md) — what fits, what has no column (List, star, reminder)
 - [Santian's rules that change in a team app](./hacker/santian-rules-that-change-in-a-team-app.md) — completion, repeat, undo, notifications, permissions
 - [v1 home build tickets](./hacker/v1-home-build-tickets.md) — B0–B6: home screen and checkbox, Flutter + Cubit on a fake API
@@ -105,6 +106,12 @@ is a link. The calls still open are listed in
 - [0021 — Calendar days are rings, not dots; the month is 6 weeks tall; the full screen shows every task](./decisions/0021-calendar-days-are-rings-not-dots.md) — 2026-11-10 (draft, amends 0016)
 - [0022 — A task is moved on in Task Detail, not by a checkbox in the list](./decisions/0022-a-task-is-moved-on-in-task-detail-not-by-a-list-checkbox.md) — 2026-11-10 (draft, amends 0004)
 - [0023 — A project has exactly one owner, who hands ownership over before leaving; new members start as member](./decisions/0023-a-project-has-exactly-one-owner-who-hands-it-over-to-leave.md) — 2026-11-27 (draft, owner set the rules in chat; amends 0010)
-- [0024 — A recurring task is a schedule that creates each task on its date, whether or not the last one is done](./decisions/0024-recurring-tasks-run-on-a-schedule.md) — 2026-11-30 (draft, owner asked for it in chat; replaces 0009, changes 0012/0013 storage)
+- [0024 — A recurring task is a schedule that creates each task on its date, whether or not the last one is done](./decisions/0024-recurring-tasks-run-on-a-schedule.md) — 2026-11-30 (adopted 2026-12-01, amended with pause, days 1–28 and everyone sees the list; replaces 0009, changes 0012/0013 storage)
 - [0025 — Design work moves from pen.dev to FigCraft; pencil-new.pen is frozen](./decisions/0025-design-work-moves-from-pen-dev-to-figcraft.md) — 2026-11-30 (draft, owner said so in chat)
 - [0026 — Tapping an image in Media or Discussion opens an in-app viewer with a swipe-up info sheet; documents still open outside](./decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md) — 2026-11-30 (draft, owner chose it in chat; replaces the H13 browser rule)
+- [0027 — v2 is every frame on the Frames v.2 page; the frames win over older notes](./decisions/0027-v2-is-every-frame-on-frames-v2.md) — 2026-12-01 (draft, owner chose scope, both themes and "frames win" in chat)
+- [0028 — Sub-tasks follow the full task flow in the normal task detail; the parent waits for all of them](./decisions/0028-sub-tasks-follow-the-full-task-flow.md) — 2026-12-01 (draft, owner chose each rule in chat)
+- [0029 — Cloning a project copies its live tasks fresh with no dates; only the owner cancels, which freezes it and takes it off home](./decisions/0029-clone-and-cancel-a-project.md) — 2026-12-01 (draft, owner chose each rule in chat; reopen stays in the web app)
+- [0030 — v2 keeps archive, not delete, in task detail; a proof can be an image, a file or a link](./decisions/0030-v2-keeps-archive-and-proofs-can-be-files.md) — 2026-12-01 (draft, owner chose both in chat; amends 0007, frame fixed in FigCraft)
+- [0031 — Email can be changed; no Gantt in v2; a recurring task is stopped from its "…" menu](./decisions/0031-email-can-change-no-gantt-recurring-stop-in-menu.md) — 2026-12-01 (draft, owner settled all three in chat; FigCraft updated)
+- [0032 — v1 and v2 live on their own branches, v.1 and v.2, in Tasko-Flutter and Tasko-API](./decisions/0032-v1-and-v2-live-on-their-own-branches.md) — 2026-12-02 (draft, owner chose it in chat; v2 PRs target v.2)

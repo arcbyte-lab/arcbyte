@@ -7,7 +7,7 @@ status: draft
 source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-01
 inputs: ["./0010-adding-a-project-member-needs-no-invitation.md", "../hacker/project-and-member-build-tickets.md", "../assets/sqlite-schema.sql", "../assets/tasko-figcraft.figcraft"]
 tags: [artifact, decision]
 ---
@@ -66,6 +66,13 @@ have to hand it over to other member to act as owner."
   hand ownership over. That would need an admin override.
 - Handovers by mistake: an owner picks "Owner" on someone's pill and
   loses the role with no confirm step.
+
+## Amended 2026-12-01
+The v2 team sheet shows a **viewer** role (the schema allows `viewer`). The
+owner set it in chat: a viewer reads the project and **can comment**, but
+cannot be assigned, change a task's status, submit a proof, edit, or add a
+task. Owner and person in charge can give anyone the role, like any other
+non-owner role.
 
 ---
 Part of [Tasko](../README.md)
