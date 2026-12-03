@@ -51,7 +51,14 @@ floor that did not exist yet (A19, A29, A23 still open).
 7. **Seed variants are one file:** `seed/variants.json` in Tasko-API. The
    API's seed script fills staging from it, and an export script copies it
    into Tasko-Flutter's test fixtures, so both sides read the same cases.
-8. **Each feature adds its own variants.** A feature's first ticket (its
+8. **Done when** the ticket's own check passes, by floor:
+   - data: rule and route tests, and the seed loads every variant the
+     ticket added;
+   - logic: state tests, one per state the ticket names;
+   - presentation: a widget test for each variant the screen draws, run on
+     the exported fixtures.
+   `flutter analyze`, `flutter test` and the API tests pass as before.
+9. **Each feature adds its own variants.** A feature's first ticket (its
    data step) adds every case its screens draw. A finding made later, on
    either side, is a small PR to `variants.json`; then staging is seeded
    again and the export runs. Example: the calendar ring needs days that
@@ -64,7 +71,7 @@ handler kind.
 | ID | Floor | What | Needs |
 |---|---|---|---|
 | v2-A1-DM | data | **Domain model v2**: one note listing every entity, field, status and rule that v2 uses (frames + 0001–0035), and which of them the API lacks today | — |
-| v2-A2-DM | data | **Seed base**: `seed/variants.json` with the shared cases: users and roles, divisions and projects, each task status for each role, long names, empty lists. Features add their own cases (rule 8) | A1 |
+| v2-A2-DM | data | **Seed base**: `seed/variants.json` with the shared cases: users and roles, divisions and projects, each task status for each role, long names, empty lists. Features add their own cases (rule 9) | A1 |
 | v2-A3-SA | data | **Schema and migrations** for the gaps A1 found | A1 |
 | v2-A4-SA | data | **Auth**: login, logout, `GET /me`, token expiry, must-change-password | A3 |
 | v2-A5-SA | data | **Seed script and export**: fills staging from `variants.json`, and copies it into Tasko-Flutter's fixtures | A2, A3 |
@@ -104,9 +111,10 @@ Notifications (the bell) go with F1. There is no activity log (0034).
 ### After this plan
 A **stock-take**: go through Tasko-Flutter and Tasko-API floor by floor and
 mark each part keep, reshape or rewrite against the tickets above. Only
-then decide whether the old code becomes a reference beside a rewrite, and
-what happens to the open A and B issues and
-[v2-frames-build-phases](./v2-frames-build-phases.md).
+then decide whether the old code becomes a reference beside a rewrite.
+Done: see the [stock-take](./v2-stock-take-reshape-not-rewrite.md). The old
+A and B issues were closed on 2026-12-03, and
+[v2-frames-build-phases](./v2-frames-build-phases.md) stays as reference.
 
 ## What would change my mind
 - If the stock-take finds that most of the foundation already exists and

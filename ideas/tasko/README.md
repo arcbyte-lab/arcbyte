@@ -69,6 +69,7 @@ is a link. The calls still open are listed in
 - [Build ticket conventions](./hacker/build-ticket-conventions.md) — three kinds of build ticket: domain-model, handler (build and listener) and assembler
 - [v2 frames build phases](./hacker/v2-frames-build-phases.md) — seven phases to build Frames v.2 of tasko-figcraft, A19–A29 and B30–B66 in SA/HB/HL/AS form
 - [v2 plan, ground up](./hacker/v2-plan-builds-ground-up.md) — a foundation phase, then each feature data → logic → presentation; v2-A/v2-B IDs with a Needs line and a pickup check
+- [v2 stock-take](./hacker/v2-stock-take-reshape-not-rewrite.md) — reshape, not rewrite: the data and logic floors hold (API 218 tests, app 239); gaps, seed and v1 leftovers to do; a reviewer needs a decision
 - [Santian's concepts mapped onto Tasko's schema](./hacker/santian-concepts-mapped-to-tasko-schema.md) — what fits, what has no column (List, star, reminder)
 - [Santian's rules that change in a team app](./hacker/santian-rules-that-change-in-a-team-app.md) — completion, repeat, undo, notifications, permissions
 - [v1 home build tickets](./hacker/v1-home-build-tickets.md) — B0–B6: home screen and checkbox, Flutter + Cubit on a fake API
