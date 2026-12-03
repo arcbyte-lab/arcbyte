@@ -43,7 +43,8 @@ Frames (FigCraft, Frames v.2, 19 of them):
   due-date-picker-sheet`, `! user-clicked ! members-sheet` and
   `... ! role-menu`. Opened from the create menu's "New Project"
   (`home ! scrolled-down ! new-project-selected`).
-- **The project menu** (a long press on a project chip):
+- **The project menu** (a long press on a project chip; `project-on-hold`
+  in the frame names means the chip being held, not a project status):
   `home ! project-on-hold ! actions-menu` with Open info, Open team,
   Duplicate project, Edit project and Cancel project.
 - **Info:** `home ! project-on-hold ! info-sheet ! (dirty)`.
@@ -68,7 +69,7 @@ copy: it leaves Home, and a task in it can no longer be changed.
 
 | ID | What | Needs |
 |---|---|---|
-| v2-A11-DM | **Project variants** (rule 9) in `seed/variants.json`: an `on_hold` project, as the frames draw. A project with tasks in every status for Info's counts, some archived, and sub-tasks under a parent, for Duplicate. Mira as owner of one project, member of another and viewer of a third, for the team sheet's two variants and a menu with fewer actions. Users outside every project, for Add member. Staging is seeded again and the fixture exported | v2-A5 |
+| v2-A11-DM | **Project variants** (rule 9) in `seed/variants.json`: a project with tasks in every status for Info's counts, some archived, and sub-tasks under a parent, for Duplicate. An owner, a PIC who is a division lead, a member and a viewer in it, for the team sheet's variants and the menu by role; Mira stays out of it, so her home and F1's tests don't change (Mira is already owner of tasko-web and member of tasko-app; Dimas is the viewer). Users outside every project, for Add member. Staging is seeded again and the fixture exported | v2-A5 |
 | v2-A12-SA | **One owner, and members at create** (0023, 0010). Making someone owner is a handover in one transaction: they become `owner` and the old owner becomes `member`. The owner can't leave or change their own role. A partial unique index keeps one owner per project. `POST /projects` takes optional `members: [{userId, role}]`, so the create sheet saves in one call. `role: owner` there is refused, because the creator is the owner | v2-A11 |
 | v2-A13-SA | **Edit and info.** `PATCH /projects/:id` changes `name`, `description` and `dueDate` (a date, no time). `GET /projects/:id` answers Info: name, status, description, due date, division, owner, person-in-charge, member count, and counts by status of top-level tasks that aren't archived (sub-tasks don't count, as on Home). The owner and a PIC may edit (owner, 2026-12-03) | v2-A11 |
 | v2-A14-SA | **Duplicate and cancel** (0029). `POST /projects/:id/clone` takes `{name, description, dueDate, copy: tasks \| team \| assignees}`. It copies every task that isn't archived, with its sub-tasks, each as `waiting` with no due date. It is for division leads, and the cloner becomes owner. `POST /projects/:id/cancel` is owner only. **Every write to a cancelled project's tasks is refused** (status, edit, proof, comment, new task). `POST /projects/:id/reopen` is owner only and for the web; the app doesn't call it | v2-A11, v2-A12 |
