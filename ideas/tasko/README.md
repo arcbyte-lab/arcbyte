@@ -117,3 +117,4 @@ is a link. The calls still open are listed in
 - [0030 — v2 keeps archive, not delete, in task detail; a proof can be an image, a file or a link](./decisions/0030-v2-keeps-archive-and-proofs-can-be-files.md) — 2026-12-01 (draft, owner chose both in chat; amends 0007, frame fixed in FigCraft)
 - [0031 — Email can be changed; no Gantt in v2; a recurring task is stopped from its "…" menu](./decisions/0031-email-can-change-no-gantt-recurring-stop-in-menu.md) — 2026-12-01 (draft, owner settled all three in chat; FigCraft updated)
 - [0032 — v1 and v2 live on their own branches, v.1 and v.2, in Tasko-Flutter and Tasko-API](./decisions/0032-v1-and-v2-live-on-their-own-branches.md) — 2026-12-02 (draft, owner chose it in chat; v2 PRs target v.2)
+- [0036 — A task that needs proof has one named reviewer, picked from its members](./decisions/0036-a-task-that-needs-proof-has-one-named-reviewer.md) — 2026-12-03 (owner chose it in chat; amends 0004's who-reviews)
