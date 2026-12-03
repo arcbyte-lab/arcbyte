@@ -72,6 +72,7 @@ is a link. The calls still open are listed in
 - [v2 stock-take](./hacker/v2-stock-take-reshape-not-rewrite.md) — reshape, not rewrite: the data and logic floors hold (API 218 tests, app 239); gaps, seed and v1 leftovers to do; a reviewer needs a decision
 - [v2 domain model (v2-A1)](./hacker/v2-domain-model.md) — 14 entities, the rules every floor follows, and the gaps: reviewer, proof kind, recurring schedule, project edit and cancel
 - [v2 F1 tickets: Home and My Workbench](./hacker/v2-f1-home-and-workbench-tickets.md) — v2-A6–A8, B8–B11: home variants, /tabs without cancelled projects, notification targets, the build and listeners on the fixture, the screens and the notifications sheet
+- [v2 F2 tickets: Account and appearance](./hacker/v2-f2-account-and-appearance-tickets.md) — v2-A9–A10, B12–B15: `PATCH /me` for name and email, a profile photo in R2, saving and the photo, My Account and Appearance against their frames, and the Edit profile page
 - [Santian's concepts mapped onto Tasko's schema](./hacker/santian-concepts-mapped-to-tasko-schema.md) — what fits, what has no column (List, star, reminder)
 - [Santian's rules that change in a team app](./hacker/santian-rules-that-change-in-a-team-app.md) — completion, repeat, undo, notifications, permissions
 - [v1 home build tickets](./hacker/v1-home-build-tickets.md) — B0–B6: home screen and checkbox, Flutter + Cubit on a fake API
@@ -122,3 +123,4 @@ is a link. The calls still open are listed in
 - [0036 — A task that needs proof has one named reviewer, picked from its members](./decisions/0036-a-task-that-needs-proof-has-one-named-reviewer.md) — 2026-12-03 (owner chose it in chat; amends 0004's who-reviews)
 - [0037 — A forced password change has no way back but Log out](./decisions/0037-a-forced-password-change-has-no-way-back-but-log-out.md) — 2026-12-03 (owner chose it in chat while v2-B7 was built; the frames draw only the page from Account)
 - [0038 — Notifications open as a sheet from the bell, drawn from the old activity sheet; a row opens what it is about](./decisions/0038-notifications-open-as-a-sheet-from-the-bell.md) — 2026-12-03 (owner chose all three in chat; the activity sheet frame becomes the notifications frame)
+- [0039 — A user's photo shows wherever their initial would, changing the email signs you out, and a user is in one division](./decisions/0039-photos-show-where-set-email-change-signs-out-one-division.md) — 2026-12-03 (owner settled F2's three open questions in chat)
