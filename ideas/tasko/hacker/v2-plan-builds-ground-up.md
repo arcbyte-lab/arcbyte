@@ -73,15 +73,15 @@ handler kind.
 | v2-A1-DM | data | **Domain model v2**: one note listing every entity, field, status and rule that v2 uses (frames + 0001–0035), and which of them the API lacks today | — |
 | v2-A2-DM | data | **Seed base**: `seed/variants.json` with the shared cases: users and roles, divisions and projects, each task status for each role, long names, empty lists. Features add their own cases (rule 9) | A1 |
 | v2-A3-SA | data | **Schema and migrations** for the gaps A1 found | A1 |
-| v2-A4-SA | data | **Auth**: login, logout, `GET /me`, token expiry, must-change-password | A3 |
+| v2-A4-SA | data | **Auth**: login, logout, `GET /me` with the avatar, token expiry, **changing the password**, and the must-change-password gate | A3 |
 | v2-A5-SA | data | **Seed script and export**: fills staging from `variants.json`, and copies it into Tasko-Flutter's fixtures | A2, A3 |
 | v2-B1-DM | data | **App models and rules** in Dart, matching A1, with unit tests | A1 |
 | v2-B2-DM | data | **Fake API** that reads the exported fixtures, for tests | A5, B1 |
 | v2-B3-SA | data | **HTTP client and session**: token storage, every route A1 needs that exists, 401 → login | B1, A4 |
 | v2-B4 | presentation | **Theme**: dark and light tokens from FigCraft, System follows the phone | — |
 | v2-B5 | presentation | **Shared widgets**: back pill, round button, chips, badges, avatar, checkbox, skeleton, retry, sheet frame. Each one rendered against A2's variants in a test | B4, B2 |
-| v2-B6 | logic | **Navigation**: the five-tab nav bar, a route per tab, pages pushed over it, the login gate | B3, B5 |
-| v2-B7-NS | presentation | **Login** (`auth ! login`) | B3, B5 |
+| v2-B6 | logic | **Navigation**: the five-tab nav bar, a route per tab, pages pushed over it, the login gate (a must-change-password user goes to the change-password page first) | B3, B5 |
+| v2-B7-NS | presentation | **Login** (`auth ! login`) and the **change-password page** (`account ! change-password-page`) | B3, B5 |
 
 Demo at the end: log in to staging, move between the five tabs in both
 themes, and see seeded data counted on each tab.
@@ -94,7 +94,7 @@ fixes the order and what each feature stands on.
 | # | Feature | Frames | Stands on |
 |---|---|---|---|
 | F1 | Home and My Workbench | `home ! *`, `home ! my-workbench` | foundation |
-| F2 | Account and appearance | `account ! *` | foundation |
+| F2 | Account and appearance: edit name, email and avatar (`PATCH /me`) | `account ! *` | foundation |
 | F3 | Projects: create, info, edit, team, clone, cancel (0029) | `home ! *-project-*`, `home ! project-on-hold ! *` | F1 |
 | F4 | Create task | `home ! create-task-sheet ! *`, `overlay ! create-menu` | F3 |
 | F5 | Task detail, sub-tasks and proofs (0028, 0030) | `home ! task-detail ! *` | F4 |
@@ -102,9 +102,11 @@ fixes the order and what each feature stands on.
 | F7 | Media and the image viewer (0026) | `media ! *` | F5 (proof files) |
 | F8 | Recurring (0024, 0031) | `recurring ! *` | F5 |
 
-Account comes second because real users need it from day one (changing
-the password). Projects come before creating tasks, because a team needs
-a project to put tasks in (owner, 2026-12-03).
+Account comes second because real users need it early. Changing the
+password moved into the foundation (v2-A4, v2-B6, v2-B7), because the login
+gate has to send a must-change-password user somewhere (owner, 2026-12-03).
+Projects come before creating tasks, because a team needs a project to put
+tasks in (owner, 2026-12-03).
 
 Notifications (the bell) go with F1. There is no activity log (0034).
 
