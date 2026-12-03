@@ -72,6 +72,7 @@ is a link. The calls still open are listed in
 - [v2 stock-take](./hacker/v2-stock-take-reshape-not-rewrite.md) — reshape, not rewrite: the data and logic floors hold (API 218 tests, app 239); gaps, seed and v1 leftovers to do; a reviewer needs a decision
 - [v2 domain model (v2-A1)](./hacker/v2-domain-model.md) — 14 entities, the rules every floor follows, and the gaps: reviewer, proof kind, recurring schedule, project edit and cancel
 - [v2 F1 tickets: Home and My Workbench](./hacker/v2-f1-home-and-workbench-tickets.md) — v2-A6–A8, B8–B11: home variants, /tabs without cancelled projects, notification targets, the build and listeners on the fixture, the screens and the notifications sheet
+- [v2 F2 tickets: Account and appearance](./hacker/v2-f2-account-and-appearance-tickets.md) — v2-A9–A10, B12–B15: `PATCH /me` for name and email, a profile photo in R2, saving and the photo, My Account and Appearance against their frames, and the Edit profile page
 - [Santian's concepts mapped onto Tasko's schema](./hacker/santian-concepts-mapped-to-tasko-schema.md) — what fits, what has no column (List, star, reminder)
 - [Santian's rules that change in a team app](./hacker/santian-rules-that-change-in-a-team-app.md) — completion, repeat, undo, notifications, permissions
 - [v1 home build tickets](./hacker/v1-home-build-tickets.md) — B0–B6: home screen and checkbox, Flutter + Cubit on a fake API
