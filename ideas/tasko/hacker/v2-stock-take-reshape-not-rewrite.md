@@ -106,9 +106,9 @@ has to be built again for v2. A part with no tests cannot be keep.
   screens move from keep to reshape.
 
 ## Open questions
-- **Reviewer:** who reviews a task in v2? The frames show one per task and
-  a reviewer sheet in edit; today reviewers are a role (0004). Needs a
-  decision before v2-A1.
+- ~~**Reviewer:** who reviews a task in v2?~~ Settled by
+  [0036](../decisions/0036-a-task-that-needs-proof-has-one-named-reviewer.md):
+  one named reviewer, only on tasks that need proof; self-review allowed.
 - Settled 2026-12-03: the open PRs were merged as they were, and the old A
   and B issues were closed with a pointer to the plan.
 
