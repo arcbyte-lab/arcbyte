@@ -30,8 +30,11 @@ clone, cancel), in what order, on F1?
 - The app has an old new-project sheet and members screen. The stock-take
   marks both for rewriting to the v2 sheets. The long press on a project
   chip and its menu already exist (B40).
-- Four calls are the owner's before tickets are filed; see
-  [Open questions](#open-questions).
+- The owner settled four calls on 2026-12-03 (see
+  [Open questions](#open-questions)). Who sees each menu action follows
+  0010 and 0029. Status changes stay on the web for now. A project's due
+  date has no time. Info's progress counts top-level tasks that aren't
+  archived.
 
 ## Detail
 
@@ -67,7 +70,7 @@ copy: it leaves Home, and a task in it can no longer be changed.
 |---|---|---|
 | v2-A11-DM | **Project variants** (rule 9) in `seed/variants.json`: an `on_hold` project, as the frames draw. A project with tasks in every status for Info's counts, some archived, and sub-tasks under a parent, for Duplicate. Mira as owner of one project, member of another and viewer of a third, for the team sheet's two variants and a menu with fewer actions. Users outside every project, for Add member. Staging is seeded again and the fixture exported | v2-A5 |
 | v2-A12-SA | **One owner, and members at create** (0023, 0010). Making someone owner is a handover in one transaction: they become `owner` and the old owner becomes `member`. The owner can't leave or change their own role. A partial unique index keeps one owner per project. `POST /projects` takes optional `members: [{userId, role}]`, so the create sheet saves in one call. `role: owner` there is refused, because the creator is the owner | v2-A11 |
-| v2-A13-SA | **Edit and info.** `PATCH /projects/:id` changes `name`, `description` and `dueDate` (a date, no time). `GET /projects/:id` answers Info: name, status, description, due date, division, owner, person-in-charge, member count, and task counts by status. Who may edit follows open question 1 | v2-A11 |
+| v2-A13-SA | **Edit and info.** `PATCH /projects/:id` changes `name`, `description` and `dueDate` (a date, no time). `GET /projects/:id` answers Info: name, status, description, due date, division, owner, person-in-charge, member count, and counts by status of top-level tasks that aren't archived (sub-tasks don't count, as on Home). The owner and a PIC may edit (owner, 2026-12-03) | v2-A11 |
 | v2-A14-SA | **Duplicate and cancel** (0029). `POST /projects/:id/clone` takes `{name, description, dueDate, copy: tasks \| team \| assignees}`. It copies every task that isn't archived, with its sub-tasks, each as `waiting` with no due date. It is for division leads, and the cloner becomes owner. `POST /projects/:id/cancel` is owner only. **Every write to a cancelled project's tasks is refused** (status, edit, proof, comment, new task). `POST /projects/:id/reopen` is owner only and for the web; the app doesn't call it | v2-A11, v2-A12 |
 
 ### Logic
@@ -75,15 +78,15 @@ copy: it leaves Home, and a task in it can no longer be changed.
 | ID | What | Needs |
 |---|---|---|
 | v2-B16-HL | **Create a project.** "New Project" in the create menu shows for division leads only (0010). A `CreateProjectCubit` holds the name, the description, a due date (no time), and the picked members with their roles; the creator is shown as Owner, locked (0023). Done creates in one call; the new project's chip is selected on Home. A failure keeps the sheet and toasts | v2-A12, v2-B2 |
-| v2-B17-HL | **The project menu, Info and Edit.** A long press on a project chip opens the menu with only the actions the viewer may take (open question 1). Open info loads `GET /projects/:id`. Edit project changes the name, description and due date, and Home's chip shows the new name. Duplicate and Cancel call their routes: a copy is selected on Home; a cancelled project leaves Home (A7) | v2-A13, v2-A14, v2-B16 |
+| v2-B17-HL | **The project menu, Info and Edit.** A long press on a project chip opens the menu with only the actions the viewer may take (owner, 2026-12-03): Open info and Open team for every member, Edit project for the owner and a PIC, Duplicate project for division leads, Cancel project for the owner. A viewer sees only Info and Team. Open info loads `GET /projects/:id`. Edit project changes the name, description and due date, and Home's chip shows the new name. Duplicate and Cancel call their routes: a copy is selected on Home; a cancelled project leaves Home (A7) | v2-A13, v2-A14, v2-B16 |
 | v2-B18-HL | **The team.** The team sheet lists members with their division and role. An owner or PIC adds members (search, from any division, starting as Member), changes roles and removes members. Picking Owner hands ownership over, and the viewer becomes Member. The owner's own row is locked. Anyone else may Leave project, and the project leaves their Home | v2-A12, v2-B17 |
 
 ### Presentation
 
 | ID | What | Needs |
 |---|---|---|
-| v2-B19-NS | **Create, edit and team sheets, drawn and built.** `create-project-sheet`, the due-date picker without the time row (open question 3), `members-sheet` and its `role-menu`; `edit-project-sheet`; the team sheet in its `owner`, `plain-member` and `add-member` variants, and the owner's role menu with "Hands over ownership. You become Member." Widget tests per variant in dark and light: empty, filled, a long name, the locked owner row, saving and failure. The old new-project sheet and members screen are deleted | v2-B16, v2-B18 |
-| v2-B20-NS | **The menu, Info, Duplicate and Cancel sheets, drawn and built.** The actions menu as the owner, as a PIC and as a viewer. `info-sheet`: status pill, description, progress ("12 of 30 tasks · 40%") and the counts by status, due date and days left, division, owner and PIC, member count. `clone-project-sheet` with its three copy modes. `cancel-project-sheet` with the count of open tasks. Widget tests per variant in dark and light | v2-B17 |
+| v2-B19-NS | **Create, edit and team sheets, drawn and built.** `create-project-sheet`, the due-date picker without the Time row (a project's due date is a date, owner 2026-12-03), `members-sheet` and its `role-menu`; `edit-project-sheet`; the team sheet in its `owner`, `plain-member` and `add-member` variants, and the owner's role menu with "Hands over ownership. You become Member." Widget tests per variant in dark and light: empty, filled, a long name, the locked owner row, saving and failure. The old new-project sheet and members screen are deleted | v2-B16, v2-B18 |
+| v2-B20-NS | **The menu, Info, Duplicate and Cancel sheets, drawn and built.** The actions menu as the owner, as a PIC and as a viewer. `info-sheet`: status pill, description, progress ("12 of 30 tasks · 40%", top-level tasks that aren't archived) and the counts by status, due date and days left, division, owner and PIC, member count. `clone-project-sheet` with its three copy modes. `cancel-project-sheet` with the count of open tasks. Widget tests per variant in dark and light | v2-B17 |
 
 When the last of these merges, projects can be created and run from the
 app, and the old v1 project screens are gone.
@@ -95,20 +98,21 @@ app, and the old v1 project screens are gone.
   expected, it becomes its own data ticket after A14.
 
 ## Open questions
-1. **Who sees each action in the project menu?** A proposal from 0010 and
-   0029: Open info and Open team for every member. Edit project for the
-   owner and the PIC, who already manage the team. Duplicate project for
-   division leads. Cancel project for the owner. A viewer sees only Info
+Settled by the owner on 2026-12-03 ("yes to all"), as proposed:
+
+1. ~~**Who sees each action in the project menu**~~: Open info and Open
+   team for every member; Edit project for the owner and a PIC, who
+   already manage the team (0010); Duplicate project for division leads
+   (0029); Cancel project for the owner (0029). A viewer sees only Info
    and Team.
-2. **How does a project change status?** The frames show no way to move a
-   project from Planning to In Progress, On Hold or Completed. Info only
-   shows the status. Proposal: not in F3. Status changes come from the web
-   for now, and get their own frames later.
-3. **No time on a project's due date.** The due-date picker the frames
-   reuse has a Time row (09:00), but `projects.due_date` is a date.
-   Proposal: the project sheets use the picker without the Time row.
-4. **What Info's progress counts.** Proposal: top-level tasks that aren't
-   archived. Sub-tasks don't count, as on Home. "Done" is the share of
+2. ~~**How a project changes status**~~: not in F3. No frame draws it;
+   status changes come from the web for now and get their own frames
+   later.
+3. ~~**No time on a project's due date**~~: the project sheets use the
+   due-date picker without its Time row, since `projects.due_date` is a
+   date.
+4. ~~**What Info's progress counts**~~: top-level tasks that aren't
+   archived. Sub-tasks don't count, as on Home; "Done" is the share of
    those that are done.
 
 ---
