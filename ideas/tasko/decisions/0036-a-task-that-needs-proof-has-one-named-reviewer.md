@@ -22,14 +22,21 @@ amends the "who reviews" part of
   division when it has no project. The frames' REVIEWER sheet lists every
   member.
 - **Default:** a new task's reviewer is filled in from 0004's roles: the
-  project's person-in-charge, or for a division task one of its admins or
-  supervisors. The creator can change it on create or in edit.
+  project's person-in-charge, or for a division task the division's
+  **first lead by join date** (the admin or supervisor with the oldest
+  `division_members.created_at`). The creator can change it on create or
+  in edit.
+- **Recurring occurrences:** the reviewer is the person who **created the
+  schedule** (`recurring_tasks.creator_id`).
 - **Only when proof is needed.** A task without a proof rule has no
   reviewer and shows no reviewer chip. 0004 still holds: review happens
   only when `required_proof_type` is set.
 - **Self-review is allowed:** the assignee may also be the reviewer.
 - **When the reviewer leaves** the project or division, the reviewer goes
   back to the default.
+
+Amended 2026-12-03: the owner settled the division default and the
+recurring reviewer while reviewing v2-A1.
 
 ## Context
 Frames v.2 draws a "Reviews: Ana" chip on task detail and a REVIEWER sheet
