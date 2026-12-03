@@ -66,6 +66,31 @@ card's counts; the bell opens her notifications, and a row opens its task.
 When the last of these merges, the old fake loses its home and
 notifications tests, and the v1 notifications screen is gone.
 
+### After the demo
+
+The demo ran on 2026-12-03, on the Android emulator against a local API
+seeded from `seed/variants.json`. Staging's API was checked on its own
+(login, `/tabs`, `/notifications`). Every step above held. What it turned
+up, and the owner's calls on the build's open design questions, landed in
+Tasko-Flutter #146:
+
+- **The folded week is named by its Thursday** (ISO 8601). The week of
+  Nov 30 – Dec 6 read November, from its Monday; it now reads December,
+  and unfolding opens December.
+- **The workbench card shows only when there is work:** some task is
+  assigned to the viewer, is their personal one, or was created by them.
+  Otherwise it hides, as `home ! empty` draws it.
+- **Avatars are the nav bar's:** a white circle with a black initial by
+  default, a blue circle with a white initial for the viewer (inverted in
+  light). This replaces the slate and blue tints in rows, pickers and the
+  notifications sheet; discussion keeps its colours. The frames' fixed
+  light-blue avatars are now out of date.
+- **Kept as built:** the "Search tasks" placeholder (the frame's pill is
+  empty), and past-due reviews under TODAY, since a review isn't overdue
+  ([0004](../decisions/0004-checkbox-goes-to-review-only-when-needed.md)).
+- **Left as is:** a drag that starts on the calendar doesn't scroll Home;
+  only one that starts on the list does.
+
 ## What would change my mind
 - If the variants expose more broken behaviour than B9 can fix in one PR,
   B9 splits into one listener ticket per action, as the conventions say.
@@ -76,6 +101,11 @@ notifications tests, and the v1 notifications screen is gone.
 - ~~**Cancelled projects in `/tabs`**~~: the server leaves them out; one
   filter on the server instead of five in the app (owner, 2026-12-03). The
   database keeps them either way.
+- ~~**Design calls from B10 and B11**~~: settled after the demo; see
+  [After the demo](#after-the-demo) (owner, 2026-12-03).
+- **Frames:** the FigCraft frames still draw light-blue avatars and an empty
+  search pill. Redraw them to match the build, or leave the build as the
+  reference?
 
 ---
 Part of [Tasko](../README.md)
