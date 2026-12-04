@@ -31,8 +31,10 @@ what order, on F4?
   (Under Review, Declined with the reviewer's note); edit can't change the
   proof rule; and image and file proofs need R2 (Tasko-API #87), so they
   get their own tickets, as F2's photo did.
-- Three calls are the owner's before tickets are filed; see
-  [Open questions](#open-questions).
+- Settled by the owner on 2026-12-04 (see [Open questions](#open-questions)):
+  the detail lists who reviews and the REVIEWER sheet goes; the task's own
+  comments are built here, the Discussion tab in F6; and until R2 is on, an
+  Image or File task takes a link as its proof.
 
 ## Detail
 
@@ -52,8 +54,8 @@ Frames (FigCraft, Frames v.2, `home ! task-detail ! *`):
   request.
 - `… ! submission-history-sheet`: SUBMISSIONS · 3, each with its file or
   link, who and when, and Under Review or Declined with the note.
-- `… ! discussion`: the task's comments inside the detail. See open
-  question 2.
+- `… ! discussion`: the task's comments inside the detail, built here;
+  the Discussion tab that lists every thread is F6.
 
 Not in F5: the Discussion tab (F6), Media (F7), and a recurring
 occurrence's detail (`recurring ! occurrence ! task-detail`, F8).
@@ -70,22 +72,22 @@ as its creator.
 | ID | What | Needs |
 |---|---|---|
 | v2-A16-DM | **Detail variants** (rule 9) in `seed/variants.json`: a task with several submissions (declined with a note, then under review); a task with a pending extension request; a parent with sub-tasks in every state, some needing proof; a task with comments. The fixture is exported | v2-A15 |
-| v2-A17-SA | **Submissions and the proof rule in edit.** The detail's `proofs` carry each submission's kind (link, image, file), its name and size for a file, who sent it and when, and its review: pending, approved or declined with the reviewer's note. `PATCH /tasks/:id` takes `proofRule` from a reviewer (0040), not while the task is in review. The detail sends who reviews (0040), as open question 1 settles | v2-A16 |
+| v2-A17-SA | **Submissions and the proof rule in edit.** The detail's `proofs` carry each submission's kind (link, image, file), its name and size for a file, who sent it and when, and its review: pending, approved or declined with the reviewer's note. `PATCH /tasks/:id` takes `proofRule` from a reviewer (0040), not while the task is in review. The detail sends who reviews (0040): the members who may decide it, for the reviewer chip | v2-A16 |
 | v2-A18-SA | **Image and file proofs** (0030, 0019). Submitting a proof takes an image or file upload into R2, as Media does, up to the size Media allows; the submission keeps its R2 key and is served by a signed link | v2-A17, Tasko-API #87 (R2) |
 
 ### Logic
 
 | ID | What | Needs |
 |---|---|---|
-| v2-B23-HL | **The detail's flow, on the fixture.** One cubit drives: the status button for the viewer (start; submit a link proof; approve or decline with a note, by a reviewer per 0040; mark done when no proof is needed); the parent gate (0028: no review or done while a sub-task is open); sub-tasks (add with an assignee, rename, delete, tick when it needs no proof); edit mode with one explicit save (0018; the assignee can't change the due date, only ask for more time); the extension request; archive by the creator (0030); and read-only in a cancelled project (0029). The submissions list reads A17's shape | v2-A17, v2-B21 |
-| v2-B24-HL | **Image and file proofs.** For a task whose rule is Image or File, Submit proof picks from the phone (a photo for Image, any file for File), refuses one over the limit before sending, uploads it, and shows it in the submissions; an image opens in the viewer (0026) | v2-A18, v2-B23 |
+| v2-B23-HL | **The detail's flow, on the fixture.** One cubit drives: the status button for the viewer (start; submit a link proof; approve or decline with a note, by a reviewer per 0040; mark done when no proof is needed); the parent gate (0028: no review or done while a sub-task is open); sub-tasks (add with an assignee, rename, delete, tick when it needs no proof); edit mode with one explicit save (0018; the assignee can't change the due date, only ask for more time); the task's own comments (read and post); the extension request; archive by the creator (0030); and read-only in a cancelled project (0029). Until B24 lands, an Image or File task takes a link as its proof, with a hint to share a link to the file (the server already accepts one). The submissions list reads A17's shape | v2-A17, v2-B21 |
+| v2-B24-HL | **Image and file proofs.** For a task whose rule is Image or File, Submit proof stops taking a link and picks from the phone (a photo for Image, any file for File), refuses one over the limit before sending, uploads it, and shows it in the submissions; an image opens in the viewer (0026) | v2-A18, v2-B23 |
 
 ### Presentation
 
 | ID | What | Needs |
 |---|---|---|
-| v2-B25-AS | **The detail and its sub-tasks against their frames**, with a widget test per variant in dark and light: each status and the button each viewer sees; overdue ("4d late"); a long title and description; the parent gate with "1 of 3"; add sub-task with its assignee; swipe actions; a sub-task's own detail; read-only; loading and error. Restyles only where a variant shows a gap; the old v1 sheets it still opens are replaced | v2-B23 |
-| v2-B26-AS | **Edit mode and its sheets**: Cancel and Save changes; the assignee, priority and proof sheets (the ones F4 restyled); the due date for a reviewer but not the assignee (0018); and the reviewer chip as open question 1 settles. Dark and light | v2-B23 |
+| v2-B25-AS | **The detail and its sub-tasks against their frames**, with a widget test per variant in dark and light: each status and the button each viewer sees; overdue ("4d late"); a long title and description; the parent gate with "1 of 3"; add sub-task with its assignee; swipe actions; a sub-task's own detail; the reviewer chip ("Reviews: Ana, Mira", "Ana +2", tap for the list); the task's comments and composer; read-only; loading and error. Restyles only where a variant shows a gap; the old v1 sheets it still opens are replaced | v2-B23 |
+| v2-B26-AS | **Edit mode and its sheets**: Cancel and Save changes; the assignee, priority and proof sheets (the ones F4 restyled); the due date for a reviewer but not the assignee (0018). No REVIEWER sheet (0040); the frames drop it too. Dark and light | v2-B23 |
 | v2-B27-NS | **The more menu, archive, extension and submissions sheets**, drawn and built: Archive and its confirm (with the sub-task count), REQUEST EXTENSION (current and new due, a required reason), SUBMISSIONS (each kind, its state and the decline note). Dark and light, with a long reason and an empty history | v2-B23 |
 
 When the last of these merges, a task can be followed through from start to
@@ -94,28 +96,23 @@ detail matches Frames v.2.
 
 ## What would change my mind
 - If R2 stays off for long (Tasko-API #87), A18 and B24 move after F6, and
-  F5 ships with link proofs only (see open question 3).
+  F5 ships with a link standing in for every proof (open question 3).
 - If the detail's v1 sheets turn out to be more than restyling, B25 splits
   into the page and the sub-tasks.
 
 ## Open questions
-1. **Who reviews, on the detail.** The frames draw a "Reviews: Ana" chip
-   and a REVIEWER sheet in edit, from 0036's single named reviewer. Under
-   [0040](../decisions/0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md)
-   a group reviews and there is nothing to pick. Proposal: the chip lists
-   who can review ("Reviews: Ana, Mira", or "Reviews: Ana +2" when long),
-   tapping it shows the full list, and the REVIEWER sheet goes; the frames
-   get the same change.
-2. **The task's discussion inside the detail.** `home ! task-detail !
-   discussion` draws the task's comments and a composer in the detail.
-   F6 is the Discussion tab. Proposal: F5 builds the detail's own thread
-   (it is a task's comments, which the API already has), and F6 builds the
-   Discussion tab that lists every thread.
-3. **Image and file proofs before R2.** F4 lets a task need an Image or
-   File proof, but those can't be uploaded until R2 is on (Tasko-API #87).
-   Proposal: until A18 and B24 land, such a task's Submit proof is disabled
-   with "Uploads come once storage is ready", so nobody gets stuck sending
-   the wrong kind; link proofs work as now.
+Settled by the owner on 2026-12-04:
+
+1. ~~**Who reviews, on the detail.**~~ The chip lists who can review
+   ("Reviews: Ana, Mira", or "Reviews: Ana +2" when long), tapping it shows
+   the full list, and the REVIEWER sheet goes (0040); the frames get the
+   same change.
+2. ~~**The task's discussion inside the detail.**~~ F5 builds the detail's
+   own thread (B23, B25); F6 builds the Discussion tab that lists every
+   thread.
+3. ~~**Image and file proofs before R2.**~~ Until A18 and B24 land, an Image
+   or File task takes a link as its proof (for example a shared-drive link),
+   so nobody is stuck. Once they land, such a task asks for an upload.
 
 ---
 Part of [Tasko](../README.md)
