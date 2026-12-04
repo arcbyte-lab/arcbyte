@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-12-04
 updated: 2026-12-04
-inputs: ["./v2-plan-builds-ground-up.md", "./v2-stock-take-reshape-not-rewrite.md", "./v2-f4-create-task-tickets.md", "../decisions/0009-workspace-tasks-repeat-on-completion.md", "../decisions/0012-division-leads-run-repeats-from-a-repeating-view.md", "../decisions/0013-ended-repeats-stay-until-deleted.md", "../decisions/0024-recurring-tasks-run-on-a-schedule.md", "../decisions/0031-email-can-change-no-gantt-recurring-stop-in-menu.md", "../decisions/0039-each-user-is-in-one-division.md", "../decisions/0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md", "../assets/tasko-figcraft.figcraft"]
+inputs: ["./v2-plan-builds-ground-up.md", "./v2-stock-take-reshape-not-rewrite.md", "./v2-f4-create-task-tickets.md", "../decisions/0009-workspace-tasks-repeat-on-completion.md", "../decisions/0012-division-leads-run-repeats-from-a-repeating-view.md", "../decisions/0013-ended-repeats-stay-until-deleted.md", "../decisions/0024-recurring-tasks-run-on-a-schedule.md", "../decisions/0031-email-can-change-no-gantt-recurring-stop-in-menu.md", "../decisions/0039-photos-show-where-set-email-change-signs-out-one-division.md", "../decisions/0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md", "../assets/tasko-figcraft.figcraft"]
 tags: [artifact]
 ---
 
