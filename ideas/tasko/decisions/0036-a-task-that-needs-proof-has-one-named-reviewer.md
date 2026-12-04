@@ -3,14 +3,18 @@ title: A task that needs proof has one named reviewer, picked from its members
 idea: tasko
 lens: intelligence
 kind: decision
-status: adopted
+status: superseded
 source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 inputs: ["./0004-checkbox-goes-to-review-only-when-needed.md", "./0027-v2-is-every-frame-on-frames-v2.md", "../assets/tasko-figcraft.figcraft"]
 tags: [artifact, decision]
 ---
+
+> **Superseded** on 2026-12-04 by [0040](./0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md):
+> no named reviewer; a task is reviewed by its creator or the managers of
+> where it lives, and the first decision counts.
 
 ## Decision
 A task that needs proof has **one named reviewer**, and only that person
