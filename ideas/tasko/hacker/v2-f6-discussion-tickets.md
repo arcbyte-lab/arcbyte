@@ -29,8 +29,9 @@ on F5?
   project's task is read-only, because the server doesn't say (found in
   F5, B23); and the screens haven't been checked against the frames in
   dark and light.
-- Two calls are the owner's before tickets are filed; see
-  [Open questions](#open-questions).
+- Settled by the owner on 2026-12-04 (see [Open questions](#open-questions)):
+  the conversation shows comments only, no event lines (0034); and the
+  nav bar's Discussion icon gets a dot while anything is unread.
 
 ## Detail
 
@@ -42,8 +43,10 @@ Frames (FigCraft, Frames v.2):
 - `discussion ! conversation`: the back pill (DISCUSSION), the task's
   name, code and place; "Start of conversation" with its day; day pills
   between days; each comment's avatar, name ("You"), time and text; the
-  composer. It also draws an **event line**, "You assigned Deddi · Nov 5";
-  see open question 1.
+  composer. Its **event line**, "You assigned Deddi · Nov 5", is not built
+  (0034; owner, 2026-12-04).
+- `nav-bar`: gains a dot on the Discussion icon while anything is unread
+  (owner, 2026-12-04).
 - `discussion ! conversation-images`: not built (0035).
 
 Already in F5: a task's own thread inside its detail (`home ! task-detail !
@@ -69,13 +72,13 @@ reads, with no composer.
 
 | ID | What | Needs |
 |---|---|---|
-| v2-B28-HL | **Discussion on the fixture.** The fixture's `discussions()` lists the viewer's threads as the server does: newest last comment first, its author and text, the unread count from the seeded reads, search by name or code, cancelled projects kept and read-only; `markDiscussionRead` clears a thread. The list cubit loads and searches; opening a conversation marks it read and the list shows it on return; sending a comment moves the thread to the top; a read-only thread refuses to send. HTTP reads `readOnly` on the detail and the rows (closing F5's gap). The nav's unread count follows open question 2 | v2-A20, v2-B23 |
+| v2-B28-HL | **Discussion on the fixture.** The fixture's `discussions()` lists the viewer's threads as the server does: newest last comment first, its author and text, the unread count from the seeded reads, search by name or code, cancelled projects kept and read-only; `markDiscussionRead` clears a thread. The list cubit loads and searches; opening a conversation marks it read and the list shows it on return; sending a comment moves the thread to the top; a read-only thread refuses to send. HTTP reads `readOnly` on the detail and the rows (closing F5's gap). The nav bar's unread state comes from the same count, and updates when a thread is read or the tab reloads | v2-A20, v2-B23 |
 
 ### Presentation
 
 | ID | What | Needs |
 |---|---|---|
-| v2-B29-AS | **The Discussion list and conversation against their frames**, with a widget test per variant in dark and light. The list: "n UNREAD", an unread row (bold, the dot), "You: …", a long name and preview, an empty list, no search hits, loading and error. The conversation: "Start of conversation" with its day, day pills, "You", a long comment, the composer, read-only (no composer, a note why), and tapping the name opens the task. Restyles only where a variant shows a gap | v2-B28 |
+| v2-B29-AS | **The Discussion list and conversation against their frames**, with a widget test per variant in dark and light. The list: "n UNREAD", an unread row (bold, the dot), "You: …", a long name and preview, an empty list, no search hits, loading and error. The nav bar: the dot on the Discussion icon with something unread, none without. The conversation (comments only, no event lines): "Start of conversation" with its day, day pills, "You", a long comment, the composer, read-only (no composer, a note why), and tapping the name opens the task. Restyles only where a variant shows a gap | v2-B28 |
 
 When the last of these merges, every thread the viewer can see is in
 Discussion, read and unread, searchable, and answerable where the task is
@@ -88,16 +91,13 @@ open, and both screens match Frames v.2.
   notifications (v2-B11).
 
 ## Open questions
-1. **Event lines in the conversation.** `discussion ! conversation` draws
-   "You assigned Deddi · Nov 5" between comments: an activity-log line.
-   [0034](../decisions/0034-the-mobile-app-shows-no-activity-log.md) says
-   the app shows no activity log, and the server sends none with a
-   thread. Proposal: comments only; the frame drops the event line.
-2. **An unread mark on the nav bar.** The app counts threads with
-   something unread (Home already loads it) but draws it nowhere, and
-   the frames' nav bar has no badge. Proposal: a small dot on the
-   Discussion icon while anything is unread, added to the nav-bar frame;
-   or drop the count.
+Settled by the owner on 2026-12-04 ("yes to all"):
+
+1. ~~**Event lines in the conversation.**~~ Comments only, as
+   [0034](../decisions/0034-the-mobile-app-shows-no-activity-log.md)
+   keeps the activity log out of the app; the frame drops the event line.
+2. ~~**An unread mark on the nav bar.**~~ A small dot on the Discussion
+   icon while any thread has something unread; the nav-bar frame gets it.
 
 ---
 Part of [Tasko](../README.md)
