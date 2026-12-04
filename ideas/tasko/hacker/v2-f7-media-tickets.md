@@ -33,8 +33,8 @@ order, on F5?
   Media works against the local API only, where `wrangler dev` keeps R2 on
   disk. F7 is built and demoed locally, as F1–F6 were (owner, "keep it
   locally").
-- One call is the owner's before tickets are filed; see
-  [Open questions](#open-questions).
+- Settled by the owner on 2026-12-04 (see [Open questions](#open-questions)):
+  Media stays read-only in the app for v2; no upload.
 
 ## Detail
 
@@ -52,7 +52,7 @@ Frames (FigCraft, Frames v.2):
 - `… ! info-sheet`: the name, size and type; TASK with Open task; DETAILS:
   uploaded by, when, dimensions.
 
-Not in F7: uploading from the app (open question 1); images in comments
+Not in F7: uploading from the app (read-only in v2; owner, 2026-12-04); images in comments
 (0035); image and file proofs (F5's A18 and B24, which add files that
 Media then lists).
 
@@ -92,11 +92,12 @@ its task, and Media matches Frames v.2. On staging, once R2 is on.
   (v2-B11).
 
 ## Open questions
-1. **Uploading from Media.** The frames draw no upload button: Media only
-   shows files. Today a file reaches Media as a proof (link now; image and
-   file once A18 and B24 land) or from the web app. Proposal: Media stays
-   read-only in the app for v2; uploading attachments is a later feature
-   if people ask for it.
+Settled by the owner on 2026-12-04 ("yes to all"):
+
+1. ~~**Uploading from Media.**~~ Media stays read-only in the app for v2,
+   as the frames draw it. Files arrive as proofs (links now; images and
+   files once A18 and B24 land) or from the web app. Uploading attachments
+   is a later feature if people ask for it.
 
 ---
 Part of [Tasko](../README.md)
