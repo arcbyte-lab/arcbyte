@@ -76,6 +76,7 @@ is a link. The calls still open are listed in
 - [v2 F3 tickets: Projects](./hacker/v2-f3-projects-tickets.md) — v2-A11–A14, B16–B20: project variants, one owner and members at create, edit and Info, duplicate and cancel with a read-only cancelled project, then create, the project menu, the team, and their sheets
 - [v2 F4 tickets: Create task](./hacker/v2-f4-create-task-tickets.md) — v2-A15, B21–B22: a proof rule on create and reviewing per 0040, the create sheet's cubit, and the create menu and sheet against their frames
 - [v2 F5 tickets: Task detail, sub-tasks and proofs](./hacker/v2-f5-task-detail-tickets.md) — v2-A16–A18, B23–B27: detail variants, submissions and the proof rule in edit, image and file proofs in R2, the detail's flow, those proofs in the app, and the detail, edit mode and its sheets against their frames
+- [v2 F6 tickets: Discussion, text only](./hacker/v2-f6-discussion-tickets.md) — v2-A19, A20, B28, B29: discussion variants, a read-only flag for a cancelled project's tasks, Discussion on the fixture, and the list and conversation against their frames
 - [Santian's concepts mapped onto Tasko's schema](./hacker/santian-concepts-mapped-to-tasko-schema.md) — what fits, what has no column (List, star, reminder)
 - [Santian's rules that change in a team app](./hacker/santian-rules-that-change-in-a-team-app.md) — completion, repeat, undo, notifications, permissions
 - [v1 home build tickets](./hacker/v1-home-build-tickets.md) — B0–B6: home screen and checkbox, Flutter + Cubit on a fake API
