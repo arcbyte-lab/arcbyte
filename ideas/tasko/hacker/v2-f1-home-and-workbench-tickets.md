@@ -103,9 +103,10 @@ Tasko-Flutter #146:
   database keeps them either way.
 - ~~**Design calls from B10 and B11**~~: settled after the demo; see
   [After the demo](#after-the-demo) (owner, 2026-12-03).
-- **Frames:** the FigCraft frames still draw light-blue avatars and an empty
-  search pill. Redraw them to match the build, or leave the build as the
-  reference?
+- ~~**Frames:**~~ redrawn to match the build (owner, 2026-12-03; done
+  2026-12-07): avatars bound to tokens, the viewer's `action/primary` with
+  `text/on-color`, everyone else's `icon/default` with `surface/pure`
+  (Discussion keeps its colourful ones); "Search tasks" in the pill.
 
 ---
 Part of [Tasko](../README.md)
