@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-19
 updated: 2026-10-19
-inputs: ["./0009-workspace-tasks-repeat-on-completion.md", "./0007-server-rules-settled-in-the-api-review.md", "./0004-checkbox-goes-to-review-only-when-needed.md", "./0011-new-project-sits-at-the-end-of-the-tab-strip.md", "../hacker/tasko-api-as-built.md", "../hacker/flutter-app-as-built.md"]
+inputs: ["./0009-workspace-tasks-repeat-on-completion.md", "./0007-server-rules-settled-in-the-api-review.md", "./0004-checkbox-goes-to-review-only-when-needed.md", "./0011-new-project-sits-at-the-end-of-the-tab-strip.md", "../hacker/tasko-cloudflare-as-built.md", "../hacker/flutter-app-as-built.md"]
 tags: [artifact, decision]
 ---
 

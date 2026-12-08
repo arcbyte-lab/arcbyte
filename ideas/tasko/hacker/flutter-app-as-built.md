@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: strong
 created: 2026-10-07
 updated: 2026-10-19
-inputs: ["../decisions/0008-start-working-moves-a-task-to-in-progress.md", "./v1-home-build-tickets.md", "../decisions/0005-v1-build-defaults.md", "../decisions/0007-server-rules-settled-in-the-api-review.md", "./tasko-api-as-built.md", "../hipster/hifi-mockup-tickets-for-pen-dev.md", "../../santian/hacker/tasks-architecture-as-built.md", "../decisions/0010-adding-a-project-member-needs-no-invitation.md", "./project-and-member-build-tickets.md", "../decisions/0011-new-project-sits-at-the-end-of-the-tab-strip.md"]
+inputs: ["../decisions/0008-start-working-moves-a-task-to-in-progress.md", "./v1-home-build-tickets.md", "../decisions/0005-v1-build-defaults.md", "../decisions/0007-server-rules-settled-in-the-api-review.md", "./tasko-cloudflare-as-built.md", "../hipster/hifi-mockup-tickets-for-pen-dev.md", "../../santian/hacker/tasks-architecture-as-built.md", "../decisions/0010-adding-a-project-member-needs-no-invitation.md", "./project-and-member-build-tickets.md", "../decisions/0011-new-project-sits-at-the-end-of-the-tab-strip.md"]
 tags: [artifact]
 ---
 
@@ -22,7 +22,7 @@ today, and where does each concern live?
   for workspace tasks ([0009](../decisions/0009-workspace-tasks-repeat-on-completion.md)). Since
   [PR #1](https://github.com/arcbyte-lab/Tasko-Flutter/pull/1) (merged
   2026-10-09) the app logs in and runs on the
-  [Tasko API](./tasko-api-as-built.md). `FakeTasksApi` only runs the tests.
+  [Tasko API](./tasko-cloudflare-as-built.md). `FakeTasksApi` only runs the tests.
 - Same shape as [Santian](../../santian/hacker/tasks-architecture-as-built.md):
   a pure `*View` plus a thin `*Panel`/`*Sheet` for wiring, Cubits, and pure
   rule files with unit tests. The one seam is `TasksApi`.

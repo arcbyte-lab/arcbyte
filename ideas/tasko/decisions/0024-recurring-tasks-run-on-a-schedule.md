@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-11-30
 updated: 2026-12-01
-inputs: ["./0009-workspace-tasks-repeat-on-completion.md", "./0012-division-leads-run-repeats-from-a-repeating-view.md", "./0013-ended-repeats-stay-until-deleted.md", "../hacker/santian-rules-that-change-in-a-team-app.md", "../hacker/tasko-api-as-built.md", "../assets/sqlite-schema.sql"]
+inputs: ["./0009-workspace-tasks-repeat-on-completion.md", "./0012-division-leads-run-repeats-from-a-repeating-view.md", "./0013-ended-repeats-stay-until-deleted.md", "../hacker/santian-rules-that-change-in-a-team-app.md", "../hacker/tasko-cloudflare-as-built.md", "../assets/sqlite-schema.sql"]
 tags: [artifact, decision]
 ---
 

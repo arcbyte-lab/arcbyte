@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: strong
 created: 2026-12-03
 updated: 2026-12-03
-inputs: ["./v2-plan-builds-ground-up.md", "./tasko-api-as-built.md", "./flutter-app-as-built.md"]
+inputs: ["./v2-plan-builds-ground-up.md", "./tasko-cloudflare-as-built.md", "./flutter-app-as-built.md"]
 tags: [artifact]
 ---
 

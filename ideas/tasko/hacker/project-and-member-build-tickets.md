@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-14
 updated: 2026-10-27
-inputs: ["../decisions/0010-adding-a-project-member-needs-no-invitation.md", "../decisions/0002-tabs-are-workspaces-then-projects.md", "../decisions/0007-server-rules-settled-in-the-api-review.md", "./tasko-api-as-built.md", "./flutter-app-as-built.md", "../assets/sqlite-schema.sql"]
+inputs: ["../decisions/0010-adding-a-project-member-needs-no-invitation.md", "../decisions/0002-tabs-are-workspaces-then-projects.md", "../decisions/0007-server-rules-settled-in-the-api-review.md", "./tasko-cloudflare-as-built.md", "./flutter-app-as-built.md", "../assets/sqlite-schema.sql"]
 tags: [artifact]
 ---
 
@@ -33,7 +33,7 @@ Issues: API [#21](https://github.com/arcbyte-lab/Tasko-API/issues/21)–[#24](ht
 (B7–B10). Status lives on the issues and their PRs
 ([0015](../decisions/0015-github-holds-ticket-status-arcbyte-holds-the-why.md)).
 See the [app as built](./flutter-app-as-built.md) and the
-[API as built](./tasko-api-as-built.md).
+[API as built](./tasko-cloudflare-as-built.md).
 
 "New project" sits at the end of the tab strip ([0011](../decisions/0011-new-project-sits-at-the-end-of-the-tab-strip.md)) and the
 members icon in the project toolbar; both are now drawn in the hifi

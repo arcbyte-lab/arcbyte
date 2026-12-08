@@ -40,7 +40,7 @@ which still block UI?
 - ~~**Proof:** which proof types exist, and how is a proof submitted?~~
   Answered 2026-10-09 by [0007](../decisions/0007-server-rules-settled-in-the-api-review.md):
   a proof is an http(s) link, sent with the tick to review. Built in the
-  [app](./flutter-app-as-built.md) on the [API](./tasko-api-as-built.md).
+  [app](./flutter-app-as-built.md) on the [API](./tasko-cloudflare-as-built.md).
 - **Archive task:** tasks have no `archived` status, only `cancelled_date`.
   Is archive the same as cancel?
 - **The header's slider icon:** still unexplained, so it is left out.

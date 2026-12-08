@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-09
 updated: 2026-10-09
-inputs: ["./0004-checkbox-goes-to-review-only-when-needed.md", "./0007-server-rules-settled-in-the-api-review.md", "../hacker/tasko-api-as-built.md", "../hacker/flutter-app-as-built.md"]
+inputs: ["./0004-checkbox-goes-to-review-only-when-needed.md", "./0007-server-rules-settled-in-the-api-review.md", "../hacker/tasko-cloudflare-as-built.md", "../hacker/flutter-app-as-built.md"]
 tags: [artifact, decision]
 ---
 
@@ -23,7 +23,7 @@ sets `in_progress` ([0004](./0004-checkbox-goes-to-review-only-when-needed.md)).
 ## Context
 0004 left this open: "Starting work is a separate action, probably in Task
 Detail." The app had the button, but the
-[API](../hacker/tasko-api-as-built.md) refused the move, so on a phone it
+[API](../hacker/tasko-cloudflare-as-built.md) refused the move, so on a phone it
 showed "Cannot move a task from waiting to in_progress" (found in the device
 test on 2026-10-09). The owner chose to allow the move on the server rather
 than drop the button.

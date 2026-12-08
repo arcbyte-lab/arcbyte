@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-12-01
 updated: 2026-12-01
-inputs: ["./build-ticket-conventions.md", "../assets/tasko-figcraft.figcraft", "./flutter-app-as-built.md", "./tasko-api-as-built.md", "../decisions/0024-recurring-tasks-run-on-a-schedule.md", "../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md", "../decisions/0027-v2-is-every-frame-on-frames-v2.md"]
+inputs: ["./build-ticket-conventions.md", "../assets/tasko-figcraft.figcraft", "./flutter-app-as-built.md", "./tasko-cloudflare-as-built.md", "../decisions/0024-recurring-tasks-run-on-a-schedule.md", "../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md", "../decisions/0027-v2-is-every-frame-on-frames-v2.md"]
 tags: [artifact]
 ---
 

@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-20
 updated: 2026-10-20
-inputs: ["./0001-adopt-sqlite-schema-over-schema-zero.md", "./0010-adding-a-project-member-needs-no-invitation.md", "./0012-division-leads-run-repeats-from-a-repeating-view.md", "../hacker/tasko-api-as-built.md"]
+inputs: ["./0001-adopt-sqlite-schema-over-schema-zero.md", "./0010-adding-a-project-member-needs-no-invitation.md", "./0012-division-leads-run-repeats-from-a-repeating-view.md", "../hacker/tasko-cloudflare-as-built.md"]
 tags: [artifact, decision]
 ---
 

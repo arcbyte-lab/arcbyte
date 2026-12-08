@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-14
 updated: 2026-10-14
-inputs: ["./0002-tabs-are-workspaces-then-projects.md", "./0007-server-rules-settled-in-the-api-review.md", "../hacker/tasko-api-as-built.md", "../hacker/project-and-member-build-tickets.md", "../assets/sqlite-schema.sql"]
+inputs: ["./0002-tabs-are-workspaces-then-projects.md", "./0007-server-rules-settled-in-the-api-review.md", "../hacker/tasko-cloudflare-as-built.md", "../hacker/project-and-member-build-tickets.md", "../assets/sqlite-schema.sql"]
 tags: [artifact, decision]
 ---
 
@@ -30,7 +30,7 @@ tags: [artifact, decision]
   from a screen.
 
 ## Context
-The [API as built](../hacker/tasko-api-as-built.md) listed an open
+The [API as built](../hacker/tasko-cloudflare-as-built.md) listed an open
 question: who creates divisions, projects and memberships, and how?
 Nothing did it. On 2026-10-14 the owner asked how to handle project
 creation and inviting members. In chat, the owner said "yes to both" to

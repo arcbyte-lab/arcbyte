@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-20
 updated: 2026-10-27
-inputs: ["../decisions/0014-activity-logs-for-task-project-division-and-user.md", "./tasko-api-as-built.md", "./flutter-app-as-built.md", "./repeating-view-build-tickets.md"]
+inputs: ["../decisions/0014-activity-logs-for-task-project-division-and-user.md", "./tasko-cloudflare-as-built.md", "./flutter-app-as-built.md", "./repeating-view-build-tickets.md"]
 tags: [artifact]
 ---
 

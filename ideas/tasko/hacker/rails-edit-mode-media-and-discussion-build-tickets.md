@@ -8,7 +8,7 @@ source: claude-sonnet-5.5 (claude-code)
 evidence: weak
 created: 2026-11-10
 updated: 2026-11-30
-inputs: ["../hipster/hifi-mockup-tickets-for-pen-dev.md", "../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md", "../decisions/0018-detail-edit-saves-explicitly-and-the-strip-counts-all-my-tasks.md", "./detail-tabs-and-workload-strip-build-tickets.md", "./flutter-app-as-built.md", "./tasko-api-as-built.md"]
+inputs: ["../hipster/hifi-mockup-tickets-for-pen-dev.md", "../decisions/0026-tapping-an-image-in-media-opens-an-in-app-viewer.md", "../decisions/0018-detail-edit-saves-explicitly-and-the-strip-counts-all-my-tasks.md", "./detail-tabs-and-workload-strip-build-tickets.md", "./flutter-app-as-built.md", "./tasko-cloudflare-as-built.md"]
 tags: [artifact]
 ---
 

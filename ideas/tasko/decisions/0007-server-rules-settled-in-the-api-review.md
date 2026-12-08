@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: weak
 created: 2026-10-09
 updated: 2026-10-09
-inputs: ["./0002-tabs-are-workspaces-then-projects.md", "./0004-checkbox-goes-to-review-only-when-needed.md", "./0005-v1-build-defaults.md", "../hacker/tasko-api-as-built.md", "../hacker/build-choices-to-confirm.md"]
+inputs: ["./0002-tabs-are-workspaces-then-projects.md", "./0004-checkbox-goes-to-review-only-when-needed.md", "./0005-v1-build-defaults.md", "../hacker/tasko-cloudflare-as-built.md", "../hacker/build-choices-to-confirm.md"]
 tags: [artifact, decision]
 ---
 
