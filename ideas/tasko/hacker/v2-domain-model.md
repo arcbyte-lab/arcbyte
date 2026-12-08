@@ -50,7 +50,11 @@ needs and the API does not hold.
 | **Discussion read** | user, task, last read at | — | — |
 | **Attachment** (Media file) | task, uploader, R2 file, name, size, mime, width, height | — | — |
 | **Notification** | type, data, read at | unread / read | — |
+<<<<<<< Updated upstream
 | **Recurring task** (schedule) | division, **creator** (the reviewer of its occurrences, 0036), name, note, priority, proof rule, assignee?, frequency, every, weekdays, due time, end (never / on a date / after N), run count, next run, paused at | Active, Paused, Ended | **the whole table** and its job and routes (0024, F8) |
+=======
+| **Recurring task** (schedule) | division, name, note, priority, proof rule, assignee?, frequency, every, weekdays, due time, end (never / on a date / after N), run count, next run, paused at | Active, Paused, Ended | **the whole table** and its job and routes (0024, F8) |
+>>>>>>> Stashed changes
 
 The **activity log** stays in the API only; the app shows none (0034).
 
@@ -69,9 +73,14 @@ The **activity log** stays in the API only; the app shows none (0034).
 - Start working moves `waiting` → `in_progress` (0008).
 - A task **needs review only when it has a proof rule** (0004). Then it has
   **one named reviewer**, picked from the task's members, defaulting to the
+<<<<<<< Updated upstream
   project's person-in-charge or the division's first lead by join date; a
   recurring occurrence's reviewer is the schedule's creator; the assignee
   may be the reviewer (0036). Without a proof rule, finishing goes straight to done.
+=======
+  project's person-in-charge or a division lead; the assignee may be the
+  reviewer (0036). Without a proof rule, finishing goes straight to done.
+>>>>>>> Stashed changes
 - Approve → done; reject → back to in_progress, with the reason (0004).
 - A proof is an image, a file or a link (0030). Every submission is kept,
   with its review result.
@@ -117,9 +126,16 @@ The **activity log** stays in the API only; the app shows none (0034).
 - A frame that shows data no entity above holds.
 
 ## Open questions
+<<<<<<< Updated upstream
 - None. The owner settled both on 2026-12-03 (0036, amended): a recurring
   occurrence is reviewed by the schedule's creator, and a division task's
   default reviewer is its first lead by join date.
+=======
+- Does a **recurring schedule** carry a reviewer for its occurrences? The
+  recurring edit frames show proof and assignee sheets but no reviewer.
+- 0036 says "one of its admins or supervisors" for a division task's
+  default reviewer: which one, when there are several?
+>>>>>>> Stashed changes
 
 ---
 Part of [Tasko](../README.md)
