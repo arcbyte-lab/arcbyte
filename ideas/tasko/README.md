@@ -2,7 +2,7 @@
 title: Tasko
 idea: tasko
 stage: project
-repo: [https://github.com/arcbyte-lab/tasko-flutter, https://github.com/arcbyte-lab/tasko-cloudflare]
+repo: [https://github.com/arcbyte-lab/tasko-flutter, https://github.com/arcbyte-lab/tasko-cloudflare, https://github.com/arcbyte-lab/tasko-go]
 lens: intelligence
 kind: brief
 status: draft
@@ -28,7 +28,11 @@ second repo,
 checked out locally at `~/Projects/Dev/tasko-cloudflare`: Hono on Cloudflare
 Workers with D1, every route built and deployed at
 `https://tasko-cloudflare.vidtandjung.workers.dev` ([as built](./hacker/tasko-cloudflare-as-built.md)).
-The live database holds the seed test data, not real users yet. v1 and v2
+The live database holds the seed test data, not real users yet. A third repo,
+[github.com/arcbyte-lab/tasko-go](https://github.com/arcbyte-lab/tasko-go),
+checked out locally at `~/Projects/Dev/tasko-go`, is meant to take over the
+API from tasko-cloudflare; it is empty so far (a `go.mod` only); see the
+[migration plan](./hacker/tasko-go-migration-plan.md). v1 and v2
 live on their own branches, `v.1` and `v.2`, in both repos
 ([0032](./decisions/0032-v1-and-v2-live-on-their-own-branches.md)); only v2 is
 being built.
@@ -83,6 +87,7 @@ v2 has not been asked yet.
 - [v2 F6 tickets: Discussion, text only](./hacker/v2-f6-discussion-tickets.md) — v2-A19, A20, B28, B29: discussion variants, a read-only flag for a cancelled project's tasks, Discussion on the fixture, and the list and conversation against their frames
 - [v2 F7 tickets: Media and the image viewer](./hacker/v2-f7-media-tickets.md) — v2-A21, B30, B31: Media variants with sample files in the local R2, Media on the fixture, and the folders, files and viewer against their frames
 - [v2 F8 tickets: Recurring](./hacker/v2-f8-recurring-tickets.md) — v2-A22–A25, B32–B34: move repeat to schedules (0024), recurring variants, the schedule routes and the cron, Recurring on the fixture, and the list, sheets, detail and menu against their frames
+- [Moving the API to tasko-go](./hacker/tasko-go-migration-plan.md) — same routes and JSON, Fiber v3 and MySQL, run locally; v2-A26–A34: foundation, seed, routes in F-order with their tests ported, then cutover
 - [Santian's concepts mapped onto Tasko's schema](./hacker/santian-concepts-mapped-to-tasko-schema.md) — what fits, what has no column (List, star, reminder)
 - [Santian's rules that change in a team app](./hacker/santian-rules-that-change-in-a-team-app.md) — completion, repeat, undo, notifications, permissions
 - [v1 home build tickets](./hacker/v1-home-build-tickets.md) — B0–B6: home screen and checkbox, Flutter + Cubit on a fake API
