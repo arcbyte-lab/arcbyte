@@ -140,6 +140,8 @@ and the photo and file proofs work locally.
   folder are revisited (a scheduler and object storage).
 
 ## Open questions
+Tracked in [tasko-go #1](https://github.com/arcbyte-lab/tasko-go/issues/1).
+
 1. **Hosting.** Local first (owner, 2026-12-09). Where it runs after that
    decides how the cron and media are hosted.
 2. **Branch.** tasko-go has only `master`. Is v2 built on `master`, or on a
