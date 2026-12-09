@@ -9,7 +9,7 @@ status: draft
 source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-10-05
-updated: 2026-10-27
+updated: 2026-12-09
 tags: [anchor]
 ---
 
@@ -28,7 +28,10 @@ second repo,
 checked out locally at `~/Projects/Dev/tasko-cloudflare`: Hono on Cloudflare
 Workers with D1, every route built and deployed at
 `https://tasko-cloudflare.vidtandjung.workers.dev` ([as built](./hacker/tasko-cloudflare-as-built.md)).
-The live database holds the seed test data, not real users yet.
+The live database holds the seed test data, not real users yet. v1 and v2
+live on their own branches, `v.1` and `v.2`, in both repos
+([0032](./decisions/0032-v1-and-v2-live-on-their-own-branches.md)); only v2 is
+being built.
 
 ## One line
 
@@ -41,17 +44,18 @@ The live database holds the seed test data, not real users yet.
 
 ## Status by lens
 - **Hound:** not started
-- **Hipster:** the owner's [home wireframe](./hipster/home-screen-wireframe.md) settles the tabs ([0002](./decisions/0002-tabs-are-workspaces-then-projects.md)) and the calendar ([0003](./decisions/0003-calendar-is-a-due-date-heatmap-that-filters.md)), redrawn after the iPhone Calendar app in [0016](./decisions/0016-calendar-follows-the-iphone-calendar.md). A "my tasks" tab gathers the user's own tasks and reviews ([0017](./decisions/0017-a-my-tasks-tab-gathers-the-users-tasks.md)), drawn as H10. The task row and Task Detail are not drawn yet; [Santian's screens in a team app](./hipster/santian-screens-in-a-team-app.md) is the starting proposal. The [lofi mockup tickets](./hipster/lofi-mockup-tickets-for-pen-dev.md) are ready to hand to pen.dev, and the [hifi mockup tickets](./hipster/hifi-mockup-tickets-for-pen-dev.md) restyle them with `modern-minimal.css`. The project and member screens were drawn into the hifi file after they were built (H7), with no lofi step. The repeating view (H8) and the activity log (H9) were drawn the same way.
-- **Hacker:** schema adopted ([0001](./decisions/0001-adopt-sqlite-schema-over-schema-zero.md)). Santian's behaviour mapped onto it: concepts and missing columns, and the rules that break in a team app. v1 defaults set ([0005](./decisions/0005-v1-build-defaults.md)): Flutter + Cubit, online only. The app is described in [as built](./hacker/flutter-app-as-built.md), the server API in `tasko-cloudflare` ([as built](./hacker/tasko-cloudflare-as-built.md)); the rules settled while reviewing it, including "a proof is a link", are in [0007](./decisions/0007-server-rules-settled-in-the-api-review.md). "Start working" is allowed by [0008](./decisions/0008-start-working-moves-a-task-to-in-progress.md). Workspace tasks repeat, Santian-style ([0009](./decisions/0009-workspace-tasks-repeat-on-completion.md)). Projects and members: add people directly, no invitation ([0010](./decisions/0010-adding-a-project-member-needs-no-invitation.md); [build tickets](./hacker/project-and-member-build-tickets.md)). "New project" moved to the end of the tab strip ([0011](./decisions/0011-new-project-sits-at-the-end-of-the-tab-strip.md)). Only division leads set up repeats, from a "repeating" view ([0012](./decisions/0012-division-leads-run-repeats-from-a-repeating-view.md); [build tickets](./hacker/repeating-view-build-tickets.md)). Ended repeats stay until deleted ([0013](./decisions/0013-ended-repeats-stay-until-deleted.md)). Tasks, projects, divisions and users each get an activity log, opened by leads ([0014](./decisions/0014-activity-logs-for-task-project-division-and-user.md); [build tickets](./hacker/activity-log-build-tickets.md)). **Build status:** the open issues and PRs in [tasko-cloudflare](https://github.com/arcbyte-lab/tasko-cloudflare/issues) and [tasko-flutter](https://github.com/arcbyte-lab/tasko-flutter/issues) ([0015](./decisions/0015-github-holds-ticket-status-arcbyte-holds-the-why.md)).
+- **Hipster:** the owner's [home wireframe](./hipster/home-screen-wireframe.md) settles the tabs ([0002](./decisions/0002-tabs-are-workspaces-then-projects.md)) and the calendar ([0003](./decisions/0003-calendar-is-a-due-date-heatmap-that-filters.md)), redrawn after the iPhone Calendar app in [0016](./decisions/0016-calendar-follows-the-iphone-calendar.md). A "my tasks" tab gathers the user's own tasks and reviews ([0017](./decisions/0017-a-my-tasks-tab-gathers-the-users-tasks.md)), drawn as H10. The task row and Task Detail are not drawn yet; [Santian's screens in a team app](./hipster/santian-screens-in-a-team-app.md) is the starting proposal. The [lofi mockup tickets](./hipster/lofi-mockup-tickets-for-pen-dev.md) were drawn in pen.dev, and the [hifi mockup tickets](./hipster/hifi-mockup-tickets-for-pen-dev.md) restyle them with `modern-minimal.css`. The project and member screens were drawn into the hifi file after they were built (H7), with no lofi step. The repeating view (H8) and the activity log (H9) were drawn the same way. That pen.dev file, `pencil-new.pen`, is frozen: design work moved to FigCraft ([0025](./decisions/0025-design-work-moves-from-pen-dev-to-figcraft.md)), in `assets/tasko-figcraft.figcraft`. **v2** is every frame on its Frames v.2 page, and the frames win over older notes ([0027](./decisions/0027-v2-is-every-frame-on-frames-v2.md)); the frames were redrawn to match the build on 2026-12-07.
+- **Hacker:** **v2:** planned ground up ([plan](./hacker/v2-plan-builds-ground-up.md), [stock-take](./hacker/v2-stock-take-reshape-not-rewrite.md), [domain model](./hacker/v2-domain-model.md)), then built feature by feature, F1–F8. All eight are built on `v.2` and staging was deployed on 2026-12-07, except four tickets that need Cloudflare R2, which is not enabled yet ([tasko-cloudflare #87](https://github.com/arcbyte-lab/tasko-cloudflare/issues/87)): the profile photo (v2-A10, B13) and image and file proofs (v2-A18, B24). **v1, for the record:** schema adopted ([0001](./decisions/0001-adopt-sqlite-schema-over-schema-zero.md)). Santian's behaviour mapped onto it: concepts and missing columns, and the rules that break in a team app. v1 defaults set ([0005](./decisions/0005-v1-build-defaults.md)): Flutter + Cubit, online only. The app is described in [as built](./hacker/flutter-app-as-built.md), the server API in `tasko-cloudflare` ([as built](./hacker/tasko-cloudflare-as-built.md)); the rules settled while reviewing it, including "a proof is a link", are in [0007](./decisions/0007-server-rules-settled-in-the-api-review.md). "Start working" is allowed by [0008](./decisions/0008-start-working-moves-a-task-to-in-progress.md). Workspace tasks repeat, Santian-style ([0009](./decisions/0009-workspace-tasks-repeat-on-completion.md)). Projects and members: add people directly, no invitation ([0010](./decisions/0010-adding-a-project-member-needs-no-invitation.md); [build tickets](./hacker/project-and-member-build-tickets.md)). "New project" moved to the end of the tab strip ([0011](./decisions/0011-new-project-sits-at-the-end-of-the-tab-strip.md)). Only division leads set up repeats, from a "repeating" view ([0012](./decisions/0012-division-leads-run-repeats-from-a-repeating-view.md); [build tickets](./hacker/repeating-view-build-tickets.md)). Ended repeats stay until deleted ([0013](./decisions/0013-ended-repeats-stay-until-deleted.md)). Tasks, projects, divisions and users each get an activity log, opened by leads ([0014](./decisions/0014-activity-logs-for-task-project-division-and-user.md); [build tickets](./hacker/activity-log-build-tickets.md)). **Build status:** the open issues and PRs in [tasko-cloudflare](https://github.com/arcbyte-lab/tasko-cloudflare/issues) and [tasko-flutter](https://github.com/arcbyte-lab/tasko-flutter/issues) ([0015](./decisions/0015-github-holds-ticket-status-arcbyte-holds-the-why.md)).
 - **Hustler:** not started
 
 ## Next question to answer
 
-The proof question is answered by
-[0007](./decisions/0007-server-rules-settled-in-the-api-review.md): a proof
-is a link. The calls still open are listed in
-[choices to confirm](./hacker/build-choices-to-confirm.md) and in the
-[API's open questions](./hacker/tasko-cloudflare-as-built.md).
+Every v2 feature's open questions are settled (the reviewer by
+[0040](./decisions/0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md)).
+What is left is turning on Cloudflare R2
+([tasko-cloudflare #87](https://github.com/arcbyte-lab/tasko-cloudflare/issues/87),
+the owner's action), which unblocks v2-A10, B13, A18 and B24. What comes after
+v2 has not been asked yet.
 
 
 ## Artifacts
@@ -126,6 +130,9 @@ is a link. The calls still open are listed in
 - [0030 — v2 keeps archive, not delete, in task detail; a proof can be an image, a file or a link](./decisions/0030-v2-keeps-archive-and-proofs-can-be-files.md) — 2026-12-01 (draft, owner chose both in chat; amends 0007, frame fixed in FigCraft)
 - [0031 — Email can be changed; no Gantt in v2; a recurring task is stopped from its "…" menu](./decisions/0031-email-can-change-no-gantt-recurring-stop-in-menu.md) — 2026-12-01 (draft, owner settled all three in chat; FigCraft updated)
 - [0032 — v1 and v2 live on their own branches, v.1 and v.2, in tasko-flutter and tasko-cloudflare](./decisions/0032-v1-and-v2-live-on-their-own-branches.md) — 2026-12-02 (draft, owner chose it in chat; v2 PRs target v.2)
+- [0033 — Home's chips are All Tasks and one per project; All Tasks is every team task you can see](./decisions/0033-home-shows-all-tasks-and-a-chip-per-project.md) — 2026-12-02 (adopted)
+- [0034 — The mobile app shows no activity log; it keeps notifications only](./decisions/0034-the-mobile-app-shows-no-activity-log.md) — 2026-12-02 (adopted; amends 0014 for the mobile app)
+- [0035 — Discussion is text only; comments carry no photos or files](./decisions/0035-discussion-is-text-only.md) — 2026-12-02 (adopted; amends 0026)
 - ~~[0036 — A task that needs proof has one named reviewer, picked from its members](./decisions/0036-a-task-that-needs-proof-has-one-named-reviewer.md)~~ — 2026-12-03, superseded by 0040 on 2026-12-04
 - [0037 — A forced password change has no way back but Log out](./decisions/0037-a-forced-password-change-has-no-way-back-but-log-out.md) — 2026-12-03 (owner chose it in chat while v2-B7 was built; the frames draw only the page from Account)
 - [0038 — Notifications open as a sheet from the bell, drawn from the old activity sheet; a row opens what it is about](./decisions/0038-notifications-open-as-a-sheet-from-the-bell.md) — 2026-12-03 (owner chose all three in chat; the activity sheet frame becomes the notifications frame)
