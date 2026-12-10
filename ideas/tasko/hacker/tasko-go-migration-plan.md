@@ -7,7 +7,7 @@ status: draft
 source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 inputs: ["./tasko-cloudflare-as-built.md", "./v2-plan-builds-ground-up.md", "./build-ticket-conventions.md", "../decisions/0019-archiving-a-task-reuses-cancelled-date-and-media-files-live-in-r2.md", "../decisions/0024-recurring-tasks-run-on-a-schedule.md", "../decisions/0032-v1-and-v2-live-on-their-own-branches.md"]
 tags: [artifact]
 ---
@@ -28,6 +28,9 @@ tasko-go, and in what order?
   group of routes per ticket in F-order, each one porting its vitest files
   to Go tests. The last one is the cutover: the app runs against tasko-go
   on the emulator.
+- **Then the two uploads tasko-cloudflare never built,** re-filed in
+  tasko-go: the profile photo (v2-A10) and image and file proofs (v2-A18),
+  kept on disk. Their app halves stay v2-B13 and B24.
 - **The work is mostly SQL dialect:** D1 is SQLite. The two traps are
   `||`, which in MySQL means OR and not concatenation, and SQLite's text
   dates, which must leave the API in exactly the same string format.
@@ -58,8 +61,10 @@ exports the Flutter fixture), and 42 vitest files.
   `package main`, until a file grows past what one reader holds. Plain SQL
   through `database/sql` and `go-sql-driver/mysql`, as the Hono code has
   plain SQL. No ORM.
-- **Config from the environment:** `DB_DSN`, `PORT` (8787, so the app's
-  existing `adb reverse` works), `MEDIA_DIR`, `MEDIA_URL_KEY`.
+- **Config from the environment** (or a `.env` file): `DB_HOST`, `DB_PORT`,
+  `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `TEST_DB_NAME`, `SERVER_PORT` (9000;
+  the app reaches it with `adb reverse tcp:9000 tcp:9000`), `MEDIA_DIR`,
+  `MEDIA_URL_KEY`.
 - **Schema:** one MySQL baseline migration, the D1 schema as it stands
   after 0011, not the 11 steps replayed. There are no real users, so no
   data moves (the live D1 holds seed data only). It is applied by a small
@@ -70,11 +75,12 @@ exports the Flutter fixture), and 42 vitest files.
   (`crypto/pbkdf2` is in the standard library), so the seed's hashes and the
   password "password" work unchanged.
 - **Media:** files sit in `MEDIA_DIR` on disk instead of R2. Links are
-  signed with the same HMAC scheme. This also unblocks the photo and proof
-  tickets locally (v2-A10, B13, A18, B24), which wait on R2
-  (tasko-cloudflare #87).
+  signed with the same HMAC scheme. So the photo and proof tickets (v2-A10,
+  A18, B13, B24) no longer wait on R2 (tasko-cloudflare #87).
+- **Uploads** (A10, A18) take the file as the raw request body, not a
+  multipart form. The type is read from the bytes, not from `Content-Type`.
 - **The cron:** a ticker in the same process runs `runDue` every 15
-  minutes. A `-run-due` flag runs it once, for tests and demos (it stands
+  minutes. `go run . run-due` runs it once, for tests and demos (it stands
   in for `wrangler dev --test-scheduled`).
 - **Errors:** Hono's `HTTPException` answers with the message as plain
   text, and some routes return `{ error }` JSON. Fiber's error handler
@@ -120,17 +126,21 @@ IDs carry on from F8.
 | v2-A29-SA | **Tabs and Home (F1).** `/tabs` without cancelled projects, a tab's tasks and members; notifications and their targets; the activity writer and `notify`. `tabs`, `tabs-cancelled`, `empty-home`, `notifications`, `notification-targets`, `activity` tests | v2-A28 |
 | v2-A30-SA | **Projects (F3).** Create, get, edit, cancel, reopen, clone with task codes (`CONCAT`, `LPAD`), members, one owner (0023). `projects`, `project-info`, `project-clone-cancel`, `project-variants`, `members` tests | v2-A29 |
 | v2-A31-SA | **Tasks and detail (F4, F5).** Create with proof rule and reviewers (0040), edit, status, sub-tasks (0028), detail and its variants, archive, comments, reviews, submissions, deadline requests, read-only. `tasks`, `create-and-review`, `status`, `subtasks`, `detail`, `detail-variants`, `review`, `submissions`, `read-only`, `schema-v2` tests | v2-A30 |
-| v2-A32-SA | **Discussion, logs and Media (F6, F7).** Discussion and reads, the four logs, Media folders and files, signed links served from `MEDIA_DIR`; image and file proof uploads (A18's API half) and the profile photo (A10) land here on disk. `discussions`, `discussion-variants`, `logs`, `media`, `media-variants` tests | v2-A31 |
+| v2-A32-SA | **Discussion, logs and Media (F6, F7).** Discussion and reads, the four logs, Media folders and files, signed links served from `MEDIA_DIR`. A port only: the uploads tasko-cloudflare never built are A10 and A18 below. `discussions`, `discussion-variants`, `logs`, `media`, `media-variants` tests | v2-A31 |
 | v2-A33-SA | **Recurring (F8).** Schedule routes, `runDue` with the UTC+7 date steps, the in-process ticker and `-run-due`. `recurring`, `cron`, `repeat-to-schedules` (as a schema check only), `repeat` tests | v2-A31 |
 | v2-A34-SA | **Cutover.** Every ported suite green; the app on the emulator with `API_URL` pointed at tasko-go runs the F1–F8 demos; tasko-flutter's README says to run tasko-go; tasko-cloudflare is frozen (read-only, kept for reference) | v2-A32, v2-A33 |
+| v2-A10-SA | **Profile photo** (0039), re-filed from tasko-cloudflare #91. `PUT /me/avatar`: a JPG or PNG up to 5 MB, kept in `MEDIA_DIR`; a new one replaces the old. `avatar` is a signed link, or null, on every user payload: `/me`, login, members, assignees, comment authors, notification actors | v2-A28, v2-A32 |
+| v2-A18-SA | **Image and file proofs** (0030), re-filed from tasko-cloudflare #106. `POST /tasks/:id/proof`, the name in `?name=`, up to 10 MB: an Image task takes a JPG or PNG, a File task any type, a Link task no upload. An Image or File task now refuses a link (owner, 2026-12-04). The task detail sends an uploaded proof as a signed link | v2-A31, v2-A32 |
 
-No Flutter ticket: the app already reads `API_URL` from
-`--dart-define`. B13 and B24 (photo, proofs in the app) can start once
-A32 is merged, without waiting on R2.
+No Flutter ticket for the move itself: the app already reads `API_URL`
+from `--dart-define`. The app halves of the uploads stay in tasko-flutter:
+B13 (Change photo, and the photo on every avatar) needs A10, and B24
+(picking a photo or file as a proof) needs A18.
 
 When A34 merges, the v2 app runs against a Go server and a MySQL database
-on this machine, with the same behaviour it has against tasko-cloudflare,
-and the photo and file proofs work locally.
+on this machine, with the same behaviour it has against tasko-cloudflare.
+With A10, A18, B13 and B24, the photo and file proofs work too, which
+tasko-cloudflare never had.
 
 ## What would change my mind
 - If the ported tests turn up many places where MySQL answers differently
