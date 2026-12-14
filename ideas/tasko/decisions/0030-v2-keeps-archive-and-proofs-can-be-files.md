@@ -7,10 +7,13 @@ status: draft
 source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-14
 inputs: ["./0007-server-rules-settled-in-the-api-review.md", "./0019-archiving-a-task-reuses-cancelled-date-and-media-files-live-in-r2.md", "./0027-v2-is-every-frame-on-frames-v2.md", "../assets/tasko-figcraft.figcraft"]
 tags: [artifact, decision]
 ---
+
+> **Storage replaced** on 2026-12-14 by [0042](./0042-proofs-and-discussion-files-live-in-google-drive.md):
+> image and file proofs live in Google Drive, not R2. The rest stands.
 
 ## Decision
 The owner chose both in chat on 2026-12-01.
