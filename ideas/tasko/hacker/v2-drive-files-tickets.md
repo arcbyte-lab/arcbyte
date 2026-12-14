@@ -180,8 +180,9 @@ Settled by the owner on 2026-12-14:
 1. ~~**Proof flow.**~~ Uploading a proof still sends the task to review
    (0042).
 2. ~~**A document in a message, and the picked files above the composer.**~~
-   No frame draws them. B36 follows Media's file tile, and the frames are
-   updated after.
+   No frame drew them, so B36 followed Media's file tile. The frames now
+   match the build: `discussion ! conversation-files` and
+   `discussion ! conversation ! files-picked` (2026-12-14).
 
 ---
 Part of [Tasko](../README.md)
