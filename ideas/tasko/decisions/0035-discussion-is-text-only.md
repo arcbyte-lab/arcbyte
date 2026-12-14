@@ -3,14 +3,17 @@ title: Discussion is text only; comments carry no photos or files
 idea: tasko
 lens: intelligence
 kind: decision
-status: adopted
+status: superseded
 source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-14
 inputs: ["./0026-tapping-an-image-in-media-opens-an-in-app-viewer.md", "./0027-v2-is-every-frame-on-frames-v2.md", "../hacker/v2-frames-build-phases.md"]
 tags: [artifact, decision]
 ---
+
+> **Superseded** on 2026-12-14 by [0042](./0042-proofs-and-discussion-files-live-in-google-drive.md):
+> a comment can carry files again, kept in Google Drive.
 
 ## Decision
 A Discussion comment is **text only** in v2. There is no attach button in

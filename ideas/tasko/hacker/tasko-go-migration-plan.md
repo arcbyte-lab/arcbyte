@@ -7,7 +7,7 @@ status: draft
 source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-14
 inputs: ["./tasko-cloudflare-as-built.md", "./v2-plan-builds-ground-up.md", "./build-ticket-conventions.md", "../decisions/0019-archiving-a-task-reuses-cancelled-date-and-media-files-live-in-r2.md", "../decisions/0024-recurring-tasks-run-on-a-schedule.md", "../decisions/0032-v1-and-v2-live-on-their-own-branches.md"]
 tags: [artifact]
 ---
@@ -77,6 +77,9 @@ exports the Flutter fixture), and 42 vitest files.
 - **Media:** files sit in `MEDIA_DIR` on disk instead of R2. Links are
   signed with the same HMAC scheme. So the photo and proof tickets (v2-A10,
   A18, B13, B24) no longer wait on R2 (tasko-cloudflare #87).
+  Next, by [0042](../decisions/0042-proofs-and-discussion-files-live-in-google-drive.md),
+  proofs and discussion files move to Google Drive and `MEDIA_DIR` becomes
+  their cache; see the [Drive files tickets](./v2-drive-files-tickets.md).
 - **Uploads** (A10, A18) take the file as the raw request body, not a
   multipart form. The type is read from the bytes, not from `Content-Type`.
 - **The cron:** a ticker in the same process runs `runDue` every 15
@@ -130,7 +133,7 @@ IDs carry on from F8.
 | v2-A33-SA | **Recurring (F8).** Schedule routes, `runDue` with the UTC+7 date steps, the in-process ticker and `-run-due`. `recurring`, `cron`, `repeat-to-schedules` (as a schema check only), `repeat` tests | v2-A31 |
 | v2-A34-SA | **Cutover.** Every ported suite green; the app on the emulator with `API_URL` pointed at tasko-go runs the F1–F8 demos; tasko-flutter's README says to run tasko-go; tasko-cloudflare is frozen (read-only, kept for reference) | v2-A32, v2-A33 |
 | v2-A10-SA | **Profile photo** (0039), re-filed from tasko-cloudflare #91. `PUT /me/avatar`: a JPG or PNG up to 5 MB, kept in `MEDIA_DIR`; a new one replaces the old. `avatar` is a signed link, or null, on every user payload: `/me`, login, members, assignees, comment authors, notification actors | v2-A28, v2-A32 |
-| v2-A18-SA | **Image and file proofs** (0030), re-filed from tasko-cloudflare #106. `POST /tasks/:id/proof`, the name in `?name=`, up to 10 MB: an Image task takes a JPG or PNG, a File task any type, a Link task no upload. An Image or File task now refuses a link (owner, 2026-12-04). The task detail sends an uploaded proof as a signed link | v2-A31, v2-A32 |
+| v2-A18-SA | **Image and file proofs** (0030), re-filed from tasko-cloudflare #106. `POST /tasks/:id/proof`, the name in `?name=`, up to 10 MB: an Image task takes a JPG or PNG, a File task any type (narrowed to documents by v2-A35), a Link task no upload. An Image or File task now refuses a link (owner, 2026-12-04). The task detail sends an uploaded proof as a signed link | v2-A31, v2-A32 |
 
 No Flutter ticket for the move itself: the app already reads `API_URL`
 from `--dart-define`. The app halves of the uploads stay in tasko-flutter:
