@@ -78,7 +78,7 @@ questions are settled. What comes after v2 has not been asked yet.
 - [v2 frames build phases](./hacker/v2-frames-build-phases.md) — seven phases to build Frames v.2 of tasko-figcraft, A19–A29 and B30–B66 in SA/HB/HL/AS form
 - [v2 plan, ground up](./hacker/v2-plan-builds-ground-up.md) — a foundation phase, then each feature data → logic → presentation; v2-A/v2-B IDs with a Needs line and a pickup check
 - [v2 stock-take](./hacker/v2-stock-take-reshape-not-rewrite.md) — reshape, not rewrite: the data and logic floors hold (API 218 tests, app 239); gaps, seed and v1 leftovers to do; a reviewer needs a decision
-- [v2 domain model (v2-A1)](./hacker/v2-domain-model.md) — 14 entities, the rules every floor follows, and the gaps: reviewer, proof kind, recurring schedule, project edit and cancel
+- [v2 domain model (v2-A1)](./hacker/v2-domain-model.md) — 14 entities, the rules every floor follows, and the gaps: proof kind, recurring schedule, project edit and cancel
 - [v2 F1 tickets: Home and My Workbench](./hacker/v2-f1-home-and-workbench-tickets.md) — v2-A6–A8, B8–B11: home variants, /tabs without cancelled projects, notification targets, the build and listeners on the fixture, the screens and the notifications sheet
 - [v2 F2 tickets: Account and appearance](./hacker/v2-f2-account-and-appearance-tickets.md) — v2-A9–A10, B12–B15: `PATCH /me` for name and email, a profile photo in R2, saving and the photo, My Account and Appearance against their frames, and the Edit profile page
 - [v2 F3 tickets: Projects](./hacker/v2-f3-projects-tickets.md) — v2-A11–A14, B16–B20: project variants, one owner and members at create, edit and Info, duplicate and cancel with a read-only cancelled project, then create, the project menu, the team, and their sheets
