@@ -125,5 +125,9 @@ against tasko-app. No Flutter tickets, unless open question 1 needs one.
    compare in v2-A50. Where they differ, does the scheduler change (it
    changes the web's schedules too)?
 
+Question 4 is settled in [0043](../decisions/0043-where-the-app-and-the-web-differ-in-tasko-app.md):
+app files are shared like the web's. 0043 also lists every place the app
+and the web now behave differently.
+
 ---
 Part of [Tasko](../README.md)
