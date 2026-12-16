@@ -89,6 +89,7 @@ questions are settled. What comes after v2 has not been asked yet.
 - [v2 F8 tickets: Recurring](./hacker/v2-f8-recurring-tickets.md) — v2-A22–A25, B32–B34: move repeat to schedules (0024), recurring variants, the schedule routes and the cron, Recurring on the fixture, and the list, sheets, detail and menu against their frames
 - [Moving the API to tasko-go](./hacker/tasko-go-migration-plan.md) — same routes and JSON, Fiber v3 and MySQL, run locally; v2-A26–A34: foundation, seed, routes in F-order with their tests ported, then cutover
 - [v2 Drive files tickets](./hacker/v2-drive-files-tickets.md) — v2-A35–A39, B35, B36: file rules, the Drive store, proofs in it, comments with files, variants, then the app's logic and the conversation with images
+- [tasko-app serves tasko-go's API at /api/v2](./hacker/tasko-app-api-v2-plan.md) — the Laravel web app answers the v2 app's routes too, tasko-go's rules win, additive migrations, a contract check run against both; v2-A42–A51
 - [Santian's concepts mapped onto Tasko's schema](./hacker/santian-concepts-mapped-to-tasko-schema.md) — what fits, what has no column (List, star, reminder)
 - [Santian's rules that change in a team app](./hacker/santian-rules-that-change-in-a-team-app.md) — completion, repeat, undo, notifications, permissions
 - [v1 home build tickets](./hacker/v1-home-build-tickets.md) — B0–B6: home screen and checkbox, Flutter + Cubit on a fake API
