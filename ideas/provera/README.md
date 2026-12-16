@@ -75,7 +75,7 @@ Limit: ownership shows over weeks. A one-hour test only catches signals
 
 ## Status by lens
 - **Hound:** not started — only the owner's own pain so far
-- **Hipster:** not started
+- **Hipster:** started, a sample recruiter report to test with recruiters
 - **Hacker:** not started
 - **Hustler:** not started — HackerRank, Codility, SHL and TestGorilla are the
   known names, not yet torn down
@@ -85,7 +85,7 @@ Would 3–5 recruiters or engineering leads (the owner included) advance or reje
 an intern based on a one-page Provera report, even a fake one?
 
 ## Artifacts
-- none yet
+- [The report leads with a verdict and its evidence](./hipster/report-leads-with-a-verdict-and-evidence.md) — hipster wireframe, the sample one-page report
 
 ## Decisions
 - none yet
