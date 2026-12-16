@@ -8,7 +8,7 @@ source: claude-opus-5.5 (claude-code)
 evidence: none
 created: 2026-12-16
 updated: 2026-12-16
-inputs: ["../hacker/tasko-app-api-v2-plan.md", "./0010-adding-a-project-member-needs-no-invitation.md", "./0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md", "./0042-proofs-and-discussion-files-live-in-google-drive.md"]
+inputs: ["../hacker/tasko-app-api-v2-plan.md", "./0024-recurring-tasks-run-on-a-schedule.md", "./0010-adding-a-project-member-needs-no-invitation.md", "./0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md", "./0042-proofs-and-discussion-files-live-in-google-drive.md"]
 tags: [artifact, decision]
 ---
 
@@ -35,18 +35,29 @@ settled each point in chat on 2026-12-16.
 3. **No "approved" notification.** Notifications go through the web's
    `TaskNotifier`, which has no approval notice, so an assignee hears about
    a rejection only. tasko-go tells them both ways.
+4. **Recurring schedules run on the web's scheduler** (owner, 2026-12-16,
+   building v2-A50). A schedule made in the app is saved as an ordinary web
+   template: every day as Daily, weekly on several days as Daily on those
+   days, weekly on one day as Weekly, every 2 weeks on one day as Bi-weekly,
+   monthly as Monthly (days 1 to 28). Rules the web scheduler can't keep
+   (other "every N", yearly, the 29th to 31st, every 2 weeks on several
+   days, a start on a later day) are refused with a `422`. The web
+   scheduler gained the end conditions of [0024](./0024-recurring-tasks-run-on-a-schedule.md)
+   (an end date, or after N tasks). Deleting a schedule archives its tasks
+   not started yet instead of deleting them, so their codes are never
+   reused.
 
 **tasko-go's way wins, so the app and the web differ:**
 
-4. **Removing a project member unassigns their open tasks.** The web
+5. **Removing a project member unassigns their open tasks.** The web
    refuses to remove someone who still has open tasks in the project. The
    app removes them and unassigns their waiting, on-hold and in-progress
    tasks there ([0010](./0010-adding-a-project-member-needs-no-invitation.md));
    tasks in review keep them. The unassignment is logged like the web's.
-5. **One assignee in the app, several on the web.** The app shows a task's
+6. **One assignee in the app, several on the web.** The app shows a task's
    first assignee, and setting one replaces them all. Any of a task's
    assignees may act as "the assignee" through the app.
-6. **Reviewers are [0040](./0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md)'s:**
+7. **Reviewers are [0040](./0040-a-task-is-reviewed-by-its-creator-or-the-managers-of-its-place.md)'s:**
    for a project task, its creator, the project's person-in-charge or
    owner; for a division task, its creator or the division's admins and
    supervisors. The web's own review policy may differ.
@@ -57,20 +68,23 @@ backends, with tasko-go's rules winning ("tasko-go rules win", owner,
 2026-12-16). Building v2-A47 and A48 showed places where that collides
 with what the web already does on the same database. Points 1 to 3 are
 where following tasko-go would hide data from the web or weaken its
-checks.
+checks; point 4 keeps one scheduler instead of two.
 
 ## What each lens said
 - **Hound:** no user evidence. The web team and its users don't know yet
-  that the app behaves differently in points 4 to 6.
+  that the app behaves differently in points 5 to 7.
 - **Hipster:** nothing changes in the app's screens; a `422` in point 2 shows
   as the web's message in a toast.
-- **Hacker:** points 1 to 3 keep the web's data consistent; points 4 to 6 are
+- **Hacker:** points 1 to 4 keep the web's data consistent; points 5 to 7 are
   where the app's code is tasko-go's and the web's is its own.
 - **Hustler:** not weighed.
 
 ## Options rejected
 - **tasko-go wins everywhere.** App files would be private (the web may
   not show them), and personal-task checks would be skipped.
+- **A second schedule engine for app-made schedules** (point 4). Every app
+  rule would work, but two engines would run side by side and the web
+  couldn't edit app-made rules in its form.
 - **The web wins everywhere.** Then the app would behave differently
   depending on which backend it talks to, which defeats the switch.
 
@@ -80,6 +94,7 @@ checks.
   web would refuse.
 - A file uploaded from the app shows up somewhere it shouldn't through its
   shared Drive link.
+- People often hit the `422` for schedules tasko-app can't keep.
 
 ---
 Part of [Tasko](../README.md)
