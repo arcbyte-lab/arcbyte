@@ -28,6 +28,12 @@ The card stands for everything on the user's workbench: what they do, what
 they create, what others give them. So opening it is not a trip to another
 page.
 
+**Where it sits.** It floats over the bottom of Home's task list, on mobile
+and on web (owner, 2026-12-18). On web it is centered on the list, never over
+the detail pane, and it stays when a task is open. It is 392 px wide at 1440
+and as wide as the list at 840, with a thin border to lift it off the grey.
+The list ends with enough space to scroll its last row clear of the card.
+
 **Opening**
 
 1. The card's edges grow to the page's edges and its corners go square. It

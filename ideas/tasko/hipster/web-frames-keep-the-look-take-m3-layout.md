@@ -41,7 +41,8 @@ frames they come from are on "Frames v.2 (Mobile)". Dark theme only for now.
 | Mobile | Web |
 |---|---|
 | A list, then its detail page | list on the left, detail pane on the right |
-| Home's calendar and workbench card | beside the list; an open task takes their place and the calendar folds to a week strip |
+| Home's calendar | beside the list; an open task takes its place and it folds to a week strip |
+| Home's My Workbench card | floats at the bottom of the list, also with a task open ([how it opens](./workbench-card-grows-into-its-page.md)) |
 | Create and edit sheets | dialogs |
 | Date, assignee, priority, proof sheets | popovers |
 | Team, project info, notifications | side sheets |
