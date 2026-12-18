@@ -73,6 +73,7 @@ questions are settled. What comes after v2 has not been asked yet.
 - [Calendar spec](./hipster/calendar-spec.md) — the calendar as built: rings, a 6 week month, full screen; "Pulse panel" is now "Calendar"
 - [Search bar and context pills](./hipster/search-and-context-pills-spec.md) — the restyled section under the calendar on Home, and how My Workspace gets it
 - [v2 web frames, checkpoint](./hipster/web-frames-keep-the-look-take-m3-layout.md) — sizes, how mobile maps to web, the 12 frames drawn and what is left
+- [The My Workbench card grows into its page](./hipster/workbench-card-grows-into-its-page.md) — the container transform: timing, colors, special cases, prototype
 
 **Hacker**
 - [Build ticket conventions](./hacker/build-ticket-conventions.md) — three kinds of build ticket: domain-model, handler (build and listener) and assembler
