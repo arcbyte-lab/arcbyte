@@ -1,0 +1,82 @@
+---
+title: Tasko v2 web frames, checkpoint
+idea: tasko
+lens: hipster
+kind: spec
+status: draft
+source: claude-opus-5.5 (claude-code)
+evidence: none
+created: 2026-12-18
+updated: 2026-12-18
+inputs: ["../assets/tasko-figcraft.figcraft", "../decisions/0025-design-work-moves-from-pen-dev-to-figcraft.md"]
+tags: [artifact]
+---
+
+## Question
+How do the v2 mobile frames become a responsive web design, and how far is it?
+
+## Short answer
+- Keep Tasko's look. Take only Material 3's layout and behavior (owner,
+  2026-12-18).
+- Home, Workbench and Recurring are drawn at 1440 and 840: 12 frames.
+- Discussion, Media, Account, Login, then the overlays and states are left.
+
+## Detail
+
+Everything is in [tasko-figcraft](../assets/tasko-figcraft.figcraft), page
+"Frames v.2 (Web)", below the 75 mobile copies. The copies are a reference
+and stay untouched until the owner decides. Dark theme only for now.
+
+**Sizes**
+
+| Width | Navigation | Content |
+|---|---|---|
+| under 600 | bottom bar | the mobile design, without the phone's status bar |
+| 600–839 | slim rail | one pane (a rule, not drawn) |
+| 840 | slim rail | two panes |
+| 1440, drawn first | rail with labels | two panes, wider |
+
+**How mobile maps to web**
+
+| Mobile | Web |
+|---|---|
+| A list, then its detail page | list on the left, detail pane on the right |
+| Home's calendar and workbench card | beside the list; an open task takes their place and the calendar folds to a week strip |
+| Create and edit sheets | dialogs |
+| Date, assignee, priority, proof sheets | popovers |
+| Team, project info, notifications | side sheets |
+| Press and hold | right-click, plus a "⋯" button on hover and focus |
+
+Home comes first in the rail and Account last. Create is a button in the rail.
+Workbench keeps Home highlighted, because it opens from Home.
+
+**Drawn**, named `web ! <width> ! <screen> ! <state>`
+
+| Screen | States |
+|---|---|
+| Home | `default`, `task-open` |
+| Workbench | `default`, `task-open` |
+| Recurring | `default`, `detail-open` |
+
+The owner approved the Home pilot. Workbench and Recurring are not reviewed yet.
+
+**Shared parts** on "Components v.2": `web ! nav-rail`, `nav-item`,
+`task-row`, `schedule-row`, `button ! icon`, `dialog`, `popover`,
+`side-sheet`, `detail-empty`. New icons: `lucide ! x`, `lucide ! maximize-2`.
+New variable: `surface/hover`. The existing menus are reused as they are.
+
+**Next, in order**
+
+1. Discussion and Media (proposed, not approved yet).
+2. Account and Login.
+3. Overlays and states, mostly at 1440: a paused schedule, one occurrence,
+   edit, and every sheet above.
+4. A check of spacing, contrast and consistency against mobile.
+
+## Open questions
+- What happens to the 75 mobile copies on the web page when it is done?
+- White text on `action/primary` is 3.7:1, below the 4.5:1 target. It comes
+  from the mobile theme. Change it, or accept it?
+- Does the web need a light theme drawn, or is dark enough as on mobile?
+
+Part of [Tasko](../README.md)
