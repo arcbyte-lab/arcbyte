@@ -141,7 +141,7 @@ Notes nobody has properly read yet. Shortest path to a tidy vault is reading the
 | [Provera](ideas/provera/README.md) | intelligence | brief | claude-opus-5.5 (claude-code) | 2026-12-16 |
 | [Where the app and the web behave differently in tasko-app, and which side wins](ideas/tasko/decisions/0043-where-the-app-and-the-web-differ-in-tasko-app.md) | intelligence | decision | claude-opus-5.5 (claude-code) | 2026-12-16 |
 | [tasko-app serves tasko-go's API at /api/v2](ideas/tasko/hacker/tasko-app-api-v2-plan.md) | hacker | spec | claude-opus-5.5 (claude-code) | 2026-12-16 |
-| [A task row starts with its state, not its person; wide screens use one line in columns](ideas/tasko/decisions/0044-a-task-row-starts-with-its-state-not-its-person.md) | intelligence | decision | claude-opus-5.5 (claude-code) | 2026-12-18 |
+| [A task row starts with its state, not its person, at every width](ideas/tasko/decisions/0044-a-task-row-starts-with-its-state-not-its-person.md) | intelligence | decision | claude-opus-5.5 (claude-code) | 2026-12-18 |
 | [Tasko v2 web frames, checkpoint](ideas/tasko/hipster/web-frames-keep-the-look-take-m3-layout.md) | hipster | spec | claude-opus-5.5 (claude-code) | 2026-12-18 |
 | [The My Workbench card grows into its page](ideas/tasko/hipster/workbench-card-grows-into-its-page.md) | hipster | spec | claude-opus-5.5 (claude-code) | 2026-12-18 |
 
@@ -314,7 +314,7 @@ Notes nobody has properly read yet. Shortest path to a tidy vault is reading the
 | [A recurring task is paused and started from its "…" menu; Start keeps a task already ahead](ideas/tasko/decisions/0041-pause-and-start-a-recurring-task-from-its-menu.md) | tasko | decision | draft | weak | claude-opus-5.5 (claude-code) |
 | [Proofs and discussion files live in Google Drive, and a comment can carry files](ideas/tasko/decisions/0042-proofs-and-discussion-files-live-in-google-drive.md) | tasko | decision | draft | none | claude-opus-5.5 (claude-code) |
 | [Where the app and the web behave differently in tasko-app, and which side wins](ideas/tasko/decisions/0043-where-the-app-and-the-web-differ-in-tasko-app.md) | tasko | decision | draft | none | claude-opus-5.5 (claude-code) |
-| [A task row starts with its state, not its person; wide screens use one line in columns](ideas/tasko/decisions/0044-a-task-row-starts-with-its-state-not-its-person.md) | tasko | decision | draft | none | claude-opus-5.5 (claude-code) |
+| [A task row starts with its state, not its person, at every width](ideas/tasko/decisions/0044-a-task-row-starts-with-its-state-not-its-person.md) | tasko | decision | draft | none | claude-opus-5.5 (claude-code) |
 | [Tasko](ideas/tasko/README.md) | tasko | brief | draft | none | claude-opus-5.5 (claude-code) |
 
 ### no lens (library, inbox)

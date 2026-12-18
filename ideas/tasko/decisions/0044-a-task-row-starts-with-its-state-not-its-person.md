@@ -1,5 +1,5 @@
 ---
-title: A task row starts with its state, not its person; wide screens use one line in columns
+title: A task row starts with its state, not its person, at every width
 idea: tasko
 lens: intelligence
 kind: decision
@@ -14,12 +14,8 @@ tags: [artifact, decision]
 
 ## Decision
 The task row on Home and My Workbench changes its order, on mobile and on
-web (owner, 2026-12-18).
-
-| Where | Layout | Order |
-|---|---|---|
-| Mobile, and web at 840 | state first, two lines | status icon, title, priority bars, project and ID, due, who |
-| Web at 1440 | one line, in columns | priority bars, title, project and ID, status badge, due, who |
+web, at every width (owner, 2026-12-18): **status icon, title, priority
+bars, project and ID, due, who**, on two lines.
 
 - The title is medium weight. Priority is its bars, without the word.
 - An overdue task shows a red date. Its group already says "Overdue".
@@ -40,18 +36,22 @@ were drawn beside the old row, on the page "Explore ! task row".
 - **Hound:** no user input.
 - **Hipster:** the title leads, and what helps choose a task (state, priority,
   due) lines up from row to row.
-- **Hacker:** the app's built `TaskRow` has to change. No ticket exists yet.
+- **Hacker:** one row to build. The app's `TaskRow` has to change
+  ([tasko-flutter #213](https://github.com/arcbyte-lab/tasko-flutter/issues/213)).
 - **Hustler:** not consulted.
 
 ## Options rejected
 - **Words instead of badges and icons.** Nothing to learn, but the words do
   not line up, so it is slower to scan.
-- **One layout everywhere.** State first leaves a gap at 1440; the columns
-  drop the project, the ID and the person at 840.
+- **One line in columns at 1440**, state first below it. It fills the wide
+  row and lines everything up. The owner chose it first and then preferred
+  one row everywhere, the same day. The price is a gap in the middle of the
+  row at 1440.
 
 ## How we will know we were wrong
 - People ask what the icons mean. On web, hover names the status; a phone has
   no hover, so there the word may have to come back.
+- On a wide screen, people lose the line between a title and its date.
 - People tap the status icon and expect it to complete the task.
 
 ---
