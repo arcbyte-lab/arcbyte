@@ -51,6 +51,18 @@ frames they come from are on "Frames v.2 (Mobile)". Dark theme only for now.
 Home comes first in the rail and Account last. Create is a button in the rail.
 Workbench keeps Home highlighted, because it opens from Home.
 
+**The task row** has two layouts
+([0044](../decisions/0044-a-task-row-starts-with-its-state-not-its-person.md)).
+
+| Width | Layout | Order |
+|---|---|---|
+| 1440 | one line, in columns | priority, title, project and ID, status, due, who |
+| 840, and mobile | state first, two lines | status icon, title, priority, project and ID, due, who |
+
+An overdue task shows only a red date, since its group says "Overdue". The
+status icon is not a checkbox: waiting is a dashed ring. On hover it names its
+status. The compared variants are on the page "Explore ! task row".
+
 **Drawn**, named `web ! <width> ! <screen> ! <state>`
 
 | Screen | States |
@@ -62,9 +74,11 @@ Workbench keeps Home highlighted, because it opens from Home.
 The owner approved the Home pilot. Workbench and Recurring are not reviewed yet.
 
 **Shared parts** on "Components v.2": `web ! nav-rail`, `nav-item`,
-`task-row`, `schedule-row`, `button ! icon`, `dialog`, `popover`,
+`task-row ! columns`, `schedule-row`, `button ! icon`, `dialog`, `popover`,
 `side-sheet`, `detail-empty`. New icons: `lucide ! x`, `lucide ! maximize-2`.
-New variable: `surface/hover`. The existing menus are reused as they are.
+New variable: `surface/hover`. Shared
+with mobile: `task-row ! state-first`, `task-row ! status-mark`,
+`task-row ! priority-bars`. The existing menus are reused as they are.
 
 **Next, in order**
 
