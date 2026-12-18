@@ -24,8 +24,8 @@ How do the v2 mobile frames become a responsive web design, and how far is it?
 ## Detail
 
 Everything is in [tasko-figcraft](../assets/tasko-figcraft.figcraft), page
-"Frames v.2 (Web)", below the 75 mobile copies. The copies are a reference
-and stay untouched until the owner decides. Dark theme only for now.
+"Frames v.2 (Web)". That page now holds only web frames; the 75 mobile
+frames they come from are on "Frames v.2 (Mobile)". Dark theme only for now.
 
 **Sizes**
 
@@ -74,7 +74,6 @@ New variable: `surface/hover`. The existing menus are reused as they are.
 4. A check of spacing, contrast and consistency against mobile.
 
 ## Open questions
-- What happens to the 75 mobile copies on the web page when it is done?
 - White text on `action/primary` is 3.7:1, below the 4.5:1 target. It comes
   from the mobile theme. Change it, or accept it?
 - Does the web need a light theme drawn, or is dark enough as on mobile?
