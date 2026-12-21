@@ -12,6 +12,8 @@ inputs: ["./0024-recurring-tasks-run-on-a-schedule.md", "./0027-v2-is-every-fram
 tags: [artifact, decision]
 ---
 
+> **Partly superseded** on 2026-12-21 by [0045](./0045-sign-in-is-by-nik-and-an-email-change-no-longer-signs-you-out.md): email is no longer the login; sign-in is by NIK. The rest still holds.
+
 ## Decision
 The owner settled three leftovers from the v2 issues in chat on 2026-12-01:
 

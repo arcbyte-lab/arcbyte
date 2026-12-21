@@ -12,6 +12,8 @@ inputs: ["../hacker/v2-f2-account-and-appearance-tickets.md", "./0031-email-can-
 tags: [artifact, decision]
 ---
 
+> **Partly superseded** on 2026-12-21 by [0045](./0045-sign-in-is-by-nik-and-an-email-change-no-longer-signs-you-out.md): item 2 no longer holds; a new email is verified by code and does not sign you out. Items 1 and 3 still hold.
+
 ## Decision
 The owner settled F2's three open questions in chat on 2026-12-03:
 
