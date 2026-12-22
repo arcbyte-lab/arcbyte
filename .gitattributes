@@ -1,3 +1,4 @@
 # pen.dev design files are encrypted: never convert their line endings.
 *.pen binary
 *.figcraft filter=lfs diff=lfs merge=lfs -text
+ideas/tasko/assets/responsive-prototype.html filter=lfs diff=lfs merge=lfs -text
